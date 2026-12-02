@@ -1162,9 +1162,10 @@ body{background:#1c1c1c}
 
 /* a living hui: words left, full-bleed photo right */
 .hui27 .living{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--pale)}
-.hui27 .living-text{padding:clamp(56px,9vh,110px) clamp(28px,5vw,80px) clamp(56px,9vh,110px) max(max(5vw,20px),calc((100vw - 1120px)/2 + max(5vw,20px)))}
+.hui27 .living-text{padding:clamp(56px,9vh,110px) max(max(5vw,20px),calc((100vw - 1120px)/2 + max(5vw,20px) - 4.3vw)) clamp(56px,9vh,110px) clamp(28px,5vw,80px)}
+@media (min-width:761px){.hui27 .living-img{order:-1}}
 .hui27 .living-text h2.kia{margin:0 0 22px}
-.hui27 .living-text p{max-width:54ch;color:#1a1a1a}
+.hui27 .living-text p{max-width:62ch;color:#1a1a1a}
 .hui27 .living-text p+p{margin-top:18px}
 .hui27 .living-text .lede{font:500 clamp(18px,1.9vw,21px)/1.6 var(--sans);color:#444}
 .hui27 .living-img{min-height:420px;background:#1b3a2d var(--img) center 40%/cover no-repeat}
