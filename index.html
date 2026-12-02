@@ -1,5 +1,1075 @@
 <!DOCTYPE html>
-<html lang="en-NZ"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Biome Hui 2027 | Growing a Regenerative Future</title><meta name="description" content="Biome Trust Hui 2027, 23 to 26 February at Mangaroa Farms, Aotearoa New Zealand."><meta name="robots" content="noindex"><link rel="icon" href="favicon.ico"><style>html,body{margin:0}:root{color-scheme:light}</style></head><body>
+<html lang="en-NZ"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Biome Hui 2027 | Growing a Regenerative Future</title><meta name="description" content="Biome Trust Hui 2027, 23 to 26 February at Mangaroa Farms, Aotearoa New Zealand."><meta name="robots" content="noindex"><link rel="icon" href="favicon.ico"><style>html,body{margin:0}:root{color-scheme:light}
+/* footer - copied from impact.biometrust.earth */
+.nl-btn { padding: 13px 24px; border-radius: 4px; font-size: 14.5px; }
+footer .nl-status { color: #b4b4b4; font-size: 13.5px; margin: 12px 0 0; max-width: 420px; min-height: 0; }
+footer .nl-status.is-error { color: #f0c9b4; }
+@media (max-width: 560px) {
+  footer .nl-form { flex-direction: column; }
+  footer .nl-form input { flex: 0 0 auto; width: 100%; }
+  footer .nl-btn { justify-content: center; text-align: center; }
+}
+
+.foot-bottom {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px;
+  margin-top: clamp(38px, 6vh, 62px); padding-top: clamp(22px, 3vh, 30px);
+  border-top: 1px solid rgba(255, 255, 255, .12);
+}
+@media (max-width: 640px) {
+  .foot-top { grid-template-columns: 1fr; row-gap: 56px; }
+  .foot-bottom { flex-direction: column; }
+}
+.foot-nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.foot-nav a {
+  color: #fff; text-decoration: underline; text-underline-offset: 4px;
+  font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+}
+.foot-nav a:hover { color: #BEBE8A; }
+.foot-nav span { color: rgba(255,255,255,.35); }
+.foot-social { display: flex; gap: 12px; }
+.foot-social a {
+  width: 38px; height: 38px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(255, 255, 255, .07); color: #d0d0d0;
+  transition: background 200ms var(--ease), color 200ms var(--ease);
+}
+.foot-social a:hover { background: rgba(255, 255, 255, .15); color: #fff; }
+.foot-left { display: flex; flex-direction: column; gap: 6px; }
+.foot-copy { font-size: 13px; color: #a8a8a8; margin: 0; }
+.foot-addr { font-size: 13px; color: #a8a8a8; margin: 0; }
+.foot-meta { font-size: 12.5px; color: #8a8a8a; margin: 0; }
+
+/* ---- scroll cue ---- */
+.scroll-cue {
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  color: #fff; text-decoration: none;
+}
+.scroll-cue--hero {
+  /* centred with auto margins, not translateX(-50%): the `rise` reveal animates
+     transform and its `both` fill would leave it at `none`, un-centring the cue */
+  position: absolute; left: 0; right: 0; bottom: clamp(18px, 4vh, 40px);
+  width: max-content; margin-inline: auto;
+  z-index: 2;
+}
+/* in-flow version for the foot of a light section */
+.scroll-cue--inline {
+  position: relative; z-index: 2;
+  width: max-content; margin: clamp(48px, 7vh, 88px) auto 0;
+  /* the cue is the last thing in the band, so the space under it is the band's
+     own bottom padding — pull the cue down by half of it to halve that gap.
+     --cue-pull carries each section's real padding; it is 0 where a botanical
+     sits in that foot (the ponga in #kia-ora, the sunflowers in #mangaroa),
+     since pulling there would crop the artwork. */
+  margin-bottom: calc(var(--cue-pull, clamp(64px, 11vh, 132px)) * -.5);
+  color: var(--green-mid);
+}
+.scroll-cue--inline span { opacity: .75; }
+.scroll-cue--inline:hover span, .scroll-cue--inline:hover svg { opacity: 1; }
+.scroll-cue span {
+  font-size: 11px; font-weight: 500; letter-spacing: .26em; text-transform: uppercase;
+  opacity: .85;
+  /* letter-spacing trails the last letter; balance it so the word sits over the arrow */
+  padding-left: .26em;
+}
+.scroll-cue svg { display: block; opacity: .85; animation: cue 2.4s var(--ease) infinite; }
+@keyframes cue { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .scroll-cue svg { animation: none; } }
+
+/* ---- stat grid ---- */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1px; background: rgba(255,255,255,.13); border: 1px solid rgba(255,255,255,.13); border-radius: 4px; overflow: hidden; margin-top: 44px; }
+.stat { background: #1e3a1f; padding: 26px 22px; }
+.stat .n { font-family: var(--serif); font-size: clamp(30px, 3.6vw, 42px); line-height: 1; color: #fff; }
+.stat .l { font-size: 12.5px; letter-spacing: .11em; text-transform: uppercase; color: #a9c0a8; margin-top: 10px; }
+.stat .src { font-size: 11.5px; color: #7e9a7d; margin-top: 7px; }
+
+/* ---- partner cards ---- */
+.grid-feature { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+.card-feature img { aspect-ratio: 16 / 10; }
+.card-feature h3 { font-size: 18.5px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(266px, 1fr)); gap: clamp(13px, 1.7vw, 21px); margin-top: 46px; }
+.card { background: var(--white); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 2px 2px 4px rgba(30, 58, 31, .10); }
+.card img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+.card-body { padding: 18px 18px 20px; display: flex; flex-direction: column; flex: 1; }
+.card-tag { font-size: 11px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; color: #BEBE8A; margin: 0 0 9px; }
+.card h3 { font-family: var(--sans); font-size: 16.5px; font-weight: 600; margin: 0 0 7px; }
+.card p { font-size: 14.5px; line-height: 1.5; color: var(--text-mid); margin: 0 0 16px; }
+.card .meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: auto; }
+.pill { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; letter-spacing: .04em; color: var(--green-mid); background: var(--green-pale); border-radius: 999px; padding: 4px 11px; }
+.card .site { font-size: 12.5px; font-weight: 500; color: var(--green-light); text-decoration: none; }
+.card .site:hover { text-decoration: underline; }
+
+.group-label {
+  /* same size and tracking as the .eyebrow on the title bands above */
+  font-family: var(--sans); font-size: 14px; font-weight: 600; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--green-mid);
+  margin: 52px 0 0; padding-bottom: 12px; border-bottom: 1px solid var(--line);
+}
+.group-label + .grid { margin-top: 26px; }
+
+.gifts-cta {
+  display: block; margin-top: 44px; padding: 26px 28px;
+  background: var(--green-pale); border-radius: 4px;
+  text-decoration: none; color: #1e3a1f;
+}
+.gifts-cta .lbl {
+  display: block; font-size: 11px; font-weight: 600; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--green-light); margin-bottom: 8px;
+}
+.gifts-cta .cta-body { font-size: 16px; line-height: 1.5; }
+.gifts-cta:hover { background: #dde9dd; }
+
+
+/* ---- chart motion ----
+   Each chart animates when it reaches the viewport itself, not when its
+   section does — a section fires at 12% visible, which for a long section
+   meant the bars had finished climbing before the reader got to them.
+   Bars use scaleX/scaleY rather than width/height so the browser composites
+   them instead of reflowing. All of it is off under prefers-reduced-motion. */
+.donut { transform: rotate(-165deg); transition: transform 1.5s var(--ease); }
+.donut .mid { transform: rotate(165deg); transition: transform 1.5s var(--ease); }
+.is-shown .donut, .is-shown .donut .mid { transform: none; }
+
+.track i { transform: scaleX(0); transform-origin: left center; transition: transform 1.9s cubic-bezier(.16, .84, .32, 1); }
+.is-shown .track i { transform: scaleX(1); }
+.is-shown .barrow:nth-child(2) .track i { transition-delay: .22s; }
+.is-shown .barrow:nth-child(3) .track i { transition-delay: .44s; }
+
+.bars .bar { transform: scaleY(0); transform-origin: bottom center; transition: transform 1.4s cubic-bezier(.16, .84, .32, 1); }
+.is-shown .bars .bar { transform: scaleY(1); }
+.is-shown .bars .col:nth-child(1) .bar { transition-delay: 0s; }
+.is-shown .bars .col:nth-child(2) .bar { transition-delay: .1s; }
+.is-shown .bars .col:nth-child(3) .bar { transition-delay: .2s; }
+.is-shown .bars .col:nth-child(4) .bar { transition-delay: .3s; }
+.is-shown .bars .col:nth-child(5) .bar { transition-delay: .4s; }
+.is-shown .bars .col:nth-child(6) .bar { transition-delay: .5s; }
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  .donut, .donut .mid, .track i, .bars .bar, .nz-icon { transition: none; transform: none; opacity: 1; }
+}
+
+
+
+/* the glyph arrives with its card rather than sitting there from the start */
+.nz-icon { width: 46px; height: auto; color: #9E7F61; display: block;
+  position: absolute; top: 20px; right: 20px;
+  opacity: 0; transform: translateY(-8px);
+  transition: opacity 1.1s var(--ease), transform 1.1s var(--ease); }
+.is-shown .nz-icon { opacity: 1; transform: none; }
+.step { position: relative; }
+.step .nz-icon + h4 { padding-right: 56px; }
+
+/* Ma Earth: the collage runs off the right edge beside the logo and intro */
+.me-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(20px, 3vw, 48px); align-items: start; }
+.me-head-art { margin-right: calc(var(--gut) * -1); }
+/* the collage drops to the foot of the row so it finishes level with the copy */
+#ma-earth .me-head-art { align-self: end; }
+/* the volunteers collage sits its photos 7-11% in from each edge on a beige
+   ground, so a 6% feather softens that ground into the band and stops short
+   of the photographs */
+#ma-earth .me-head-art img { height: auto; --fade: 6%;
+  /* the file's lower half is pure white, which read as a pale box on the cream
+     band; multiply turns white into the band's own colour and leaves the
+     photographs all but untouched (cream is 98% white) */
+  mix-blend-mode: multiply; }
+.me-head-art img {
+  display: block; width: 100%;
+  /* feathered on all four edges so the collage dissolves into the band rather
+     than ending on a hard rectangle; two gradients intersected, since a single
+     mask cannot fade both axes */
+  --fade: 13%;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 0, #000 var(--fade), #000 calc(100% - var(--fade)), transparent 100%),
+    linear-gradient(180deg, transparent 0, #000 var(--fade), #000 calc(100% - var(--fade)), transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(90deg, transparent 0, #000 var(--fade), #000 calc(100% - var(--fade)), transparent 100%),
+    linear-gradient(180deg, transparent 0, #000 var(--fade), #000 calc(100% - var(--fade)), transparent 100%);
+  mask-composite: intersect;
+}
+.me-copy { max-width: 48ch; margin-top: 22px; }
+/* the four partners behind Round 3's matching pool, on their own white strip */
+.logostrip { background: var(--white); border-radius: 4px;
+  padding: clamp(40px, 6.5vh, 68px) clamp(36px, 5.5vw, 72px); margin-top: 22px;
+  box-shadow: 2px 2px 4px rgba(30, 58, 31, .10); }
+.logostrip .eyebrow { margin: 0 0 30px; text-align: center; }
+.logostrip-row { display: flex; align-items: center; justify-content: space-around; flex-wrap: wrap;
+  gap: clamp(22px, 4vw, 60px); }
+.logostrip-row a { display: inline-flex; transition: opacity 240ms var(--ease); }
+.logostrip-row a:hover img { opacity: 1; }
+/* every mark reads at the same weight as Naia and Imaginal, which arrive grey */
+.logostrip img { height: 48px; width: auto; filter: grayscale(1); opacity: .5; }
+.logostrip img.me { height: 39px; }
+/* Naia and Imaginal stack their wordmark under the mark, so matching on height
+   alone leaves them reading half the size of the two horizontal lockups */
+.logostrip img.tall { height: 78px; opacity: .8; }
+.logostrip img.naia { height: 112px; }
+@media (max-width: 560px) { .logostrip img { height: 35px; } .logostrip img.me { height: 30px; } .logostrip img.tall { height: 55px; } .logostrip img.naia { height: 75px; } }
+.me-copy p + p { margin-top: 14px; }
+@media (max-width: 860px) { .me-head { grid-template-columns: 1fr; } .me-head-art { margin-right: 0; } }
+/* on a phone the Ma Earth collage opens the section, above the eyebrow and
+   logo, and sits inside the column feathered on all four edges as on desktop */
+@media (max-width: 860px) {
+  #ma-earth .me-head-art { order: -1; align-self: auto; margin: 0 0 12px; }
+}
+.title-band .tb-lede {
+  font-size: clamp(16px, 1.8vw, 20px); line-height: 1.55; color: #e4ece2;
+  max-width: min(60%, 62ch); margin: 18px 0 0;
+  /* the lede sits where the band starts fading to the next section's ground,
+     so it carries its own halo rather than the whole photo being darkened */
+  text-shadow: 0 1px 12px rgba(15, 28, 16, .62), 0 1px 3px rgba(15, 28, 16, .45);
+}
+
+/* ---- Mangaroa offerings ---- */
+.offers { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: clamp(8px, 1.1vw, 16px); margin-top: 26px; }
+@media (max-width: 900px) { .offers { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .offers { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.offer { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.offer-img { display: block; width: 100%; max-width: 130px; aspect-ratio: 1; border-radius: 50%; overflow: hidden; }
+.offer-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 600ms var(--ease); }
+.offer-img:hover img { transform: scale(1.05); }
+.offer h4 { font-size: 13.5px; font-weight: 600; line-height: 1.35; margin: 14px 0 0; color: var(--text-dark); }
+.offer p { font-size: 14px; line-height: 1.5; color: var(--text-mid); margin: 0 0 16px; }
+.offer-btn {
+  margin-top: auto; display: inline-block; text-decoration: none;
+  background: var(--tan); color: #241d08; font-size: 13.5px; font-weight: 600;
+  border-radius: 3px; padding: 9px 20px;
+  transition: background var(--beat) var(--ease);
+}
+.offer-btn:hover { background: var(--gold-dark, #a8871f); color: #fff; }
+
+/* ---- Aotearoa map ----
+   Both island outlines come from the Figma. They are placed with one shared
+   projection derived from each island's real geographic extent — the two agreed
+   to 45.1px per degree of latitude, which is why the pins land where they should. */
+.nzmap-wrap { position: relative; max-width: 560px; margin: 34px auto 10px; }
+.nzmap { width: 100%; height: auto; color: rgba(255,255,255,.55); display: block; }
+.nzmap .pin { cursor: pointer; outline: none; }
+@media (max-width: 700px) {
+  .nzmap .pin { pointer-events: none; cursor: default; }
+  .nzmap-wrap .map-tip { display: none; }
+}
+.nzmap .halo { fill: var(--tan); opacity: 0; transition: opacity var(--beat) var(--ease); }
+.nzmap .dot { fill: var(--tan); transition: r var(--beat) var(--ease), fill var(--beat) var(--ease); }
+.nzmap .pin:hover .halo, .nzmap .pin:focus-visible .halo { opacity: .28; }
+.nzmap .pin:hover .dot, .nzmap .pin:focus-visible .dot { fill: #fff; r: 6; }
+/* leader line out to a label, as the printed map does */
+.map-tip {
+  position: absolute; z-index: 4; pointer-events: none;
+  width: 260px; color: #fff; font-size: 13.5px; line-height: 1.35;
+  transform: translate(0, -50%); padding-left: 46px;
+}
+.map-tip.flip { transform: translate(-100%, -50%); padding-left: 0; padding-right: 46px; text-align: right; }
+.map-tip .mt-line { position: absolute; left: 0; top: 50%; width: 38px; height: 1px; background: rgba(255,255,255,.7); }
+.map-tip.flip .mt-line { left: 100%; right: auto; }
+/* stacked layout: the label drops under the map, full width, no leader line */
+.map-tip.below { transform: none; width: 100%; padding-left: 0; text-align: left; }
+.map-tip.below .mt-line { display: none; }
+/* the place names the area as an eyebrow; each giftee then takes its own line */
+.map-tip .mt-place { display: block; font-size: 11px; font-weight: 600; letter-spacing: .14em;
+  text-transform: uppercase; color: #b9c7b7; margin-bottom: 8px; }
+.map-tip .mt-orgs { display: block; font-weight: 600; }
+.map-tip .mt-orgs span { display: block; }
+.map-tip .mt-orgs span + span { margin-top: 3px; }
+/* the nationwide pin stands for a group rather than a place, so it reads a size up */
+.pin-wide .dot { opacity: .95; }
+@media (max-width: 640px) { .nzmap-wrap { max-width: 100%; } .map-tip { max-width: 200px; } }
+
+/* ---- full-bleed title band ----
+   A section whose whole job is to carry a title over a photograph, the way the
+   cover does. Scrim is weighted for white type at any crop. */
+.title-band {
+  position: relative; overflow: hidden;
+  min-height: clamp(450px, 73vh, 785px);
+  display: flex; align-items: center;
+  padding: clamp(40px, 8vh, 90px) var(--gut);
+  color: #fff;
+}
+.title-band .tb-bg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.title-band .tb-bg::after {
+  content: ''; position: absolute; inset: 0;
+  /* the lower gradient melts the photograph into whatever section follows, so
+     --fade-to is set per band to that section's own ground colour */
+  background:
+    linear-gradient(180deg,
+      transparent 50%,
+      color-mix(in srgb, var(--fade-to, #fff) 8%, transparent) 68%,
+      color-mix(in srgb, var(--fade-to, #fff) 22%, transparent) 76%,
+      color-mix(in srgb, var(--fade-to, #fff) 55%, transparent) 85%,
+      color-mix(in srgb, var(--fade-to, #fff) 82%, transparent) 93%,
+      var(--fade-to, #fff) 99%),
+    linear-gradient(180deg, rgba(15,28,16,.30), rgba(15,28,16,.55));
+}
+#partners-title  { --fade-to: var(--white); }
+#approach-title  { --fade-to: #faf7f2; }
+/* the two bands carrying no lede centre their titles */
+#approach-title .wrap, #mangaroa-title .wrap { text-align: center; }
+#endowment-title { --fade-to: var(--white); }
+#mangaroa-title  { --fade-to: var(--white); }
+.title-band .wrap { position: relative; z-index: 1; width: 100%; }
+/* tighter variant: shorter frame, title sitting low so it reads as a lead-in to
+   the section directly beneath rather than a full-page cover */
+.title-band--tight { min-height: clamp(480px, 76vh, 800px); align-items: flex-end; padding-bottom: clamp(26px, 4vh, 48px); }
+.title-band--tight h2 { font-size: clamp(30px, 4.4vw, 58px); }
+.title-band--tight + .band { padding-top: clamp(38px, 5vh, 64px); }
+/* sage disappears into foliage on these photographs — measured at 1.8:1 at
+   worst against the endowment image. A light grey clears 4.5:1. */
+.title-band .eyebrow { color: #EDEEE9; }
+.title-band h2 { color: #fff; margin: 0; font-size: clamp(38px, 6.4vw, 86px); line-height: 1.02; }
+.title-band h2 em { font-style: italic; }
+/* the endowment band centres its heading and lede; the other title bands stay left */
+#endowment-title h2, #endowment-title .tb-lede { text-align: center; }
+#endowment-title .tb-lede { margin-inline: auto; }
+
+/* ---- decorative botanicals (landscape edition) ----
+   Absolutely positioned and pointer-events:none so they never intercept a click.
+   Hidden below 900px: at phone widths they would crowd or sit under the type,
+   and the report has to stay readable there first. */
+.band, .image-band { position: relative; overflow: hidden; }
+.band > .wrap, .image-band > .wrap { position: relative; z-index: 1; }
+.deco { position: absolute; z-index: 0; pointer-events: none; user-select: none; }
+.deco img { display: block; width: 100%; height: auto; }
+/* the fern runs large and sits flush to the right edge, overlapping the text
+   column. It sits behind the copy (z-index 0 vs the wrap's 1) and is toned back
+   so the words stay first. */
+.deco-ponga {
+  /* kept to the right half, as the Figma spread has it, so it sits beside the
+     letter rather than under it */
+  right: 0; bottom: -4%; width: clamp(414px, 50.6vw, 759px); opacity: .62;
+  /* strongest at the right edge, gone before it reaches the body column —
+     it still reaches into the text area, without sitting under whole lines */
+  -webkit-mask-image: linear-gradient(90deg, transparent 6%, rgba(0,0,0,.35) 38%, #000 72%);
+  mask-image: linear-gradient(90deg, transparent 6%, rgba(0,0,0,.35) 38%, #000 72%);
+}
+#kia-ora { padding-bottom: clamp(150px, 22vh, 280px); --cue-pull: 0px; }
+/* the ponga is hidden on a phone, so nothing needs that foot */
+@media (max-width: 900px) { #kia-ora { padding-bottom: clamp(56px, 9vh, 96px); } }
+/* the opening letter: two columns of the same measure, the heading above both */
+.letter { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(26px, 4vw, 64px); margin-top: 8px; }
+.letter p { max-width: 54ch; }
+.letter .lede { font-weight: 600; }
+.letter .signoff { margin-top: 26px; }
+@media (max-width: 760px) {
+  .letter { grid-template-columns: 1fr; row-gap: 0; }
+}
+/* the closing fern is bottom-anchored and sized by width, so pulling the cue
+   up moves the fern with the section rather than cropping it */
+/* thin rule between the letter and the acknowledgements */
+.ack { margin-top: 56px; padding-top: 44px; border-top: 1px solid var(--line); }
+/* the opening paragraph carries more weight than the body, as it does in the Figma */
+#kia-ora .lede { font-weight: 500; }
+/* the landscape page has a clear right column for these; this layout does not,
+   so each decorative element gets its own foot rather than sitting behind copy */
+/* tui: left-aligned and large, beak reaching toward the first stat box. He sits
+   behind the cards (z-index 0), so he reads between and around them. */
+.deco-tui {
+  /* he enters from the right, as the Figma spread has him, mirrored so the beak
+     still points into the page rather than off it */
+  right: -6%; top: 7%; left: auto; bottom: auto;
+  width: clamp(320px, 38vw, 580px);
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 1.1s var(--ease), transform 1.1s var(--ease);
+}
+.deco-tui.in { opacity: .92; transform: none; }
+.deco-tui img { transform: scaleX(-1); }
+
+@media (prefers-reduced-motion: reduce) { .deco-tui { transition: none; } }
+/* the section-wide tui goes with the other botanicals below 900px, so a phone
+   gets his own copy perched on the purpose donut: the donut steps left and he
+   overlaps its right edge, beak in, bleeding off the page as on desktop */
+.tui-m { display: none; }
+@media (max-width: 900px) {
+  /* id-prefixed to beat the .donut-wrap--solo rules further down */
+  #numbers .donut-wrap--solo { position: relative; justify-content: flex-start; }
+  .tui-m {
+    display: block; position: absolute; z-index: 2; pointer-events: none;
+    right: -30%; top: 8%; width: 72%; height: auto;
+    opacity: 0; transform: scaleX(-1) translateY(24px);
+    transition: opacity 1.1s var(--ease), transform 1.1s var(--ease);
+  }
+  .tui-m.in { opacity: .92; transform: scaleX(-1); }
+}
+@media (prefers-reduced-motion: reduce) { .tui-m { transition: none; } }
+#numbers { padding-bottom: clamp(105px, 15vh, 210px); --cue-pull: clamp(105px, 15vh, 210px); }
+/* the tui now enters from the left and sits higher, so the old right-hand
+   clearance is gone and this note runs to a proper measure */
+.chartstack .fine { max-width: none; margin-top: 10px; }
+#mangaroa { padding-bottom: clamp(64px, 11vh, 132px); }
+#approach, #endowment { padding-bottom: clamp(180px, 27vh, 360px); --cue-pull: clamp(180px, 27vh, 360px); }
+/* the title band's fade already reads as air, so the content starts at half
+   the usual band inset rather than a full one */
+#approach, #endowment { padding-top: clamp(32px, 5.5vh, 66px); }
+/* the white "What We Steward" block leads the section now and meets the band
+   above, so the old 18px lead-in on the first child has to go. It outranked
+   #endowment .impact-band, which is why the margin would not zero. */
+#endowment > .wrap > :first-child { margin-top: 0; }
+/* the title band already carries the heading, so the grid does not need a
+   full band of air above it — half the usual top padding, and the first
+   group label sits flush rather than adding its own 52px */
+#partners { padding-top: clamp(32px, 5.5vh, 66px); padding-bottom: clamp(34px, 5vh, 62px); }
+#partners .group-label:first-of-type, #partners-wider .group-label:first-of-type { margin-top: 0; }
+.deco-sunflowers img { height: 100%; object-fit: cover; object-position: center bottom; }
+.deco-band {
+  left: 0; right: 0; bottom: 0; width: 100%;
+  height: clamp(150px, 24vh, 300px);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 65%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 65%);
+}
+.deco-band img { height: 100%; object-fit: cover; object-position: center bottom; }
+
+@media (max-width: 900px) { .deco { display: none; } }
+
+/* ---- numbers, charts and tiles ---- */
+/* a shorter drop under the Giving by numbers heading: the h2 margin and the
+   lede margin collapse, so both are set rather than just one */
+#numbers h2 { margin-bottom: 0; }
+#numbers h2 + .lede { margin-top: 15px; }
+.numrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: clamp(12px, 1.4vw, 18px); margin-top: 42px; align-items: stretch; }
+.numcard { position: relative; background: var(--tan-light); border-radius: 4px; padding: 20px 22px;
+  /* the cards stretch to a common height, so their contents sit centred in the
+     box rather than hugging the top */
+  display: flex; flex-direction: column; justify-content: center; }
+.numcard.pale { background: var(--green-pale); }
+.numcard .n {
+  /* one size across all three, so the figures share a baseline; sized so the
+     longest of them still clears the corner chip on the first card */
+  font-family: var(--serif); font-size: clamp(30px, 3.6vw, 46px); line-height: .95;
+  color: #1e3a1f; white-space: nowrap;
+}
+.numcard .l { font-size: 14px; line-height: 1.4; color: var(--text-mid); margin-top: 8px; }
+/* the change-on-last-year chip sits in the corner rather than in the stack,
+   so the copy under it keeps clear of that corner */
+.numcard.has-delta .n { padding-right: 86px; }
+@media (max-width: 700px) { .numcard.has-delta .n { padding-right: 0; }
+  .numcard .delta { position: static; align-self: flex-start; margin-top: 12px; } }
+.numcard .delta { position: absolute; top: 14px; right: 14px; font-size: 13.2px; line-height: 1.3;
+  color: var(--green-mid); background: var(--white); border-radius: 4px; padding: 7px 10px; text-align: center; }
+.numcard .delta strong { display: block; }
+
+.panel { background: var(--tan-light); border-radius: 4px; padding: 28px 26px; box-shadow: 2px 2px 4px rgba(30, 58, 31, .10); }
+.panel.pale { background: var(--green-pale); }
+.panel h3 { font-family: var(--serif); font-style: italic; font-size: clamp(27px, 2.9vw, 33px); color: #1e3a1f; margin: 0 0 12px; }
+.panel .kicker { font-size: 13px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; color: var(--green-light); margin: 0 0 14px; }
+.band-deep .panel { background: rgba(255,255,255,.07); }
+.band-deep .panel h3 { color: #fff; }
+
+.donut-wrap { display: flex; align-items: center; gap: 22px; flex-wrap: nowrap; margin-top: 18px; }
+/* frame 5 runs the purpose donut large and centred, with no legend beside it */
+.donut-wrap--solo { justify-content: center; margin-top: 30px; }
+.donut-wrap--solo .donut { width: min(330px, 78%); }
+
+@media (max-width: 560px) { .donut-wrap { flex-wrap: wrap; } }
+.donut { position: relative; width: clamp(160px, 16vw, 200px); aspect-ratio: 1; height: auto; border-radius: 50%; flex: none;
+  /* same 1px inner rim the bar chart carries, so the two read as one family */
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, .22); }
+.donut::after { content: ''; position: absolute; inset: 26%; background: var(--tan-light); border-radius: 50%;
+  box-shadow: inset 1px 1px 2px rgba(0, 0, 0, .18); }
+.panel.pale .donut::after, .band-cream .donut::after { background: var(--green-pale); }
+/* keep the centre label inside the hole rather than spilling onto the ring */
+.donut .mid { position: absolute; inset: 26%; display: grid; place-content: center; text-align: center; z-index: 1; }
+.donut .mid b { font-family: var(--serif); font-size: clamp(21px, 2.3vw, 28px); color: #1e3a1f; display: block; line-height: 1; }
+.donut .mid span { font-size: 10px; letter-spacing: -.01em; color: var(--text-mid); display: block; margin-top: 3px; }
+.donut-wrap--solo .mid b { font-family: var(--sans); font-size: clamp(26px, 2.8vw, 34px); font-weight: 600; color: var(--text-dark); }
+.donut-wrap--solo .mid span { font-size: clamp(13px, 1.3vw, 16px); color: var(--text-mid); margin-top: 6px; }
+.legend { list-style: none; margin: 0; padding: 0; font-size: 13.5px; line-height: 1.45; }
+.legend li { display: flex; gap: 9px; margin-bottom: 9px; align-items: flex-start; }
+.legend i { width: 9px; height: 9px; border-radius: 50%; margin-top: 6px; flex: none; }
+.legend b { font-weight: 600; }
+
+.barlist { margin-top: 18px; }
+.barrow { margin-bottom: 18px; }
+.barrow .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; margin-bottom: 7px; }
+.barrow .top b { font-weight: 400; color: var(--text-mid); }
+.barrow .top span { font-size: 16px; font-weight: 600; color: var(--text-dark); white-space: nowrap; }
+.track { height: 13px; background: #e6ebe4; border-radius: 99px; overflow: hidden; }
+.step .track { background: var(--white); }
+.track i { display: block; height: 100%; border-radius: 99px; }
+
+/* the funding rounds carry their split on hover rather than in a third legend
+   key: the whole row is the target, since the crowdfunding slice on rounds 1
+   and 2 is only a few pixels wide */
+/* the true matching/crowdfunding split, with the crowdfunding end held to a
+   7px minimum so it stays visible: on round 1 it is only 3.5px to scale, which
+   read as nothing. The row's hover tooltip and the copy carry the exact
+   figures, so the bar is a summary rather than the source. */
+#ma-earth .barlist .track i {
+  background:
+    linear-gradient(90deg, #BEBE8A, #BEBE8A) right center / 7px 100% no-repeat,
+    linear-gradient(90deg, #1e3a1f 0 var(--split), #BEBE8A var(--split) 100%);
+}
+#ma-earth .barlist .barrow { position: relative; }
+#ma-earth .barlist .barrow[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute; z-index: 3; left: 0; top: calc(100% + 3px);
+  background: #1e3a1f; color: #fff;
+  font-size: 12.5px; line-height: 1.35; white-space: nowrap;
+  padding: 7px 11px; border-radius: 4px;
+  box-shadow: 2px 3px 8px rgba(30, 58, 31, .18);
+  opacity: 0; transform: translateY(3px); pointer-events: none;
+  transition: opacity 180ms var(--ease), transform 180ms var(--ease);
+}
+#ma-earth .barlist .barrow[data-tip]:hover::after,
+#ma-earth .barlist .barrow[data-tip]:focus-visible::after { opacity: 1; transform: translateY(0); }
+#ma-earth .barlist .barrow:focus-visible { outline: 2px solid var(--green-mid); outline-offset: 3px; border-radius: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  #ma-earth .barlist .barrow[data-tip]::after { transition: none; }
+}
+
+.yearchart { margin-top: 12px; }
+/* frame 5: the purpose donut holds a narrow left column, the two bar charts
+   stack beside it */
+/* the charts block sits under the number cards. This was an inline 26px,
+   which beat every rule below and left the first chart title crowded. */
+.numcharts { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 44px); align-items: stretch; margin-top: clamp(72px, 8vh, 104px); }
+/* the card runs the full height of the row, so it finishes level with the
+   footnote under the charts; the donut centres in whatever height that is */
+.numcharts .panel { display: flex; flex-direction: column; }
+.numcharts .donut-wrap--solo { flex: 1; }
+.chartstack { display: grid; gap: 48px; }
+.chartstack .yearchart:first-child { margin-top: 0; }
+@media (max-width: 820px) {
+  .numcharts { grid-template-columns: 1fr; }
+  /* once the two columns stack, the first bar chart sits straight under the
+     donut panel, so it needs air of its own on top of the 40px row gap.
+     112 + 40 puts 152px above the title, double what it was. */
+  .chartstack { margin-top: 112px; }
+}
+/* ---- Giving by numbers on a phone ---- */
+@media (max-width: 700px) {
+  /* the currency figure takes the full row; the two counts pair beneath it */
+  .numrow { grid-template-columns: 1fr 1fr; }
+  .numcard.has-delta { grid-column: 1 / -1; }
+  /* full width, the caption now runs under the chip's corner — hold it clear */
+  .numcard.has-delta .l { padding-right: 96px; }
+  /* the purpose heading comes up 30%, and the donut gets 60% more foot */
+  #numbers .panel h3 { font-size: 30.7px; }
+  #numbers .numcharts .panel { padding-bottom: 45px; }
+  /* and the bar charts get twice the air around and between them */
+  .numcharts { row-gap: 40px; }
+  .chartstack { gap: 48px; }
+  .chartstack .fine { margin-top: 20px; }
+
+}
+.bars { display: flex; align-items: flex-end; gap: clamp(4px, 0.7vw, 9px); height: 152px; }
+.bars .col { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+.bars .v { font-size: 14px; color: var(--text-dark); margin-bottom: 7px; white-space: nowrap; }
+.bars .bar { width: 88%; background: var(--tan); border-radius: 2px 2px 0 0; }
+.bars .col.now .bar { background: #1e3a1f; }
+.bars .col.now .v { color: var(--text-dark); }
+.xaxis { display: flex; gap: clamp(4px, 0.7vw, 9px); margin-top: 8px; }
+.xaxis span { flex: 1; text-align: center; font-size: 14px; color: var(--text-mid); }
+.chart-title { font-size: 13px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; color: var(--green-mid); margin: 0 0 14px; }
+
+.imgstats { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: clamp(10px, 1.26vw, 15px); margin-top: 22px; }
+/* the three new initiatives read as one row, like the Figma spread */
+.imgstats--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* four across, full width — eight cards at a third of the column were too
+   narrow for the serif figures */
+.imgstats--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1000px) { .imgstats--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .imgstats--4 { grid-template-columns: 1fr; } }
+/* the frame pairs the land-cover donut with the new initiatives */
+/* the description runs beside the land-cover card at the top of the section */
+/* with the aerial lifted out into its own title band, the right column is just
+   the land-cover panel, so it centres against the copy rather than sitting at
+   the top of a column half again its height */
+#mangaroa .mang-right { align-self: center; }
+.me-head-text .measure { max-width: none; }
+#mangaroa .measure .fine { margin-top: 24px; }
+/* each organisation's own channels, under its location badge */
+.org-social { display: flex; gap: 14px; margin-top: 16px; }
+.org-social a { color: var(--green-mid); opacity: .75; transition: opacity 200ms var(--ease); }
+.org-social a:hover { opacity: 1; }
+/* the land-cover card sits under the aerial, in the right column */
+.mang-right { display: grid; gap: 26px; }
+/* the aerial squares up with the land-cover card below it: no bleed, no mask */
+.mang-right .me-head-art { margin-right: 0; }
+.mang-right .me-head-art img { border-radius: 4px; -webkit-mask-image: none; mask-image: none; }
+.mang-right .panel { padding: 22px 24px; }
+/* Mangaroa runs the land-cover panel on the left and the copy on the right.
+   The narrower column lands the panel near 335px, which is the width its
+   legend needs to stay on one line, so no max-width is needed on the panel
+   itself. Below 860 the grid stacks and the copy leads again. */
+#mangaroa .me-head { grid-template-columns: minmax(0, 0.4fr) minmax(0, 1fr); }
+#mangaroa .mang-right { order: 1; }
+#mangaroa .me-head-text { order: 2; }
+@media (max-width: 860px) {
+  /* the id selector was beating the generic .me-head stack rule, so Mangaroa
+     stayed two up on a phone. It reads in one column here: logo, then the
+     copy with its badges, then the land-cover card. */
+  #mangaroa .me-head { grid-template-columns: 1fr; }
+  #mangaroa .me-head-text { order: 1; }
+  #mangaroa .mang-right { order: 2; }
+  #mangaroa .logo-row--mang { justify-content: center; margin: 0 0 90px; }
+  /* stepped up twice from the 182px the clamp floored at; max-width keeps it
+     inside the gutters on the narrowest phones */
+  #mangaroa .logo-row--mang img { width: clamp(289px, 34vw, 389px); max-width: 100%; }
+  /* the land-cover card: more lead-in once it sits under the copy, a centred
+     label and a donut with room to read. All id-prefixed, since the plain
+     .mang-right rules sit further down the sheet and would otherwise win. */
+  #mangaroa .mang-right { margin-top: 44px; margin-bottom: 52px; }
+  #mangaroa .mang-right .panel .kicker { text-align: center; }
+  #mangaroa .mang-right .donut { width: 210px; }
+  /* the card comes in to 80% of the column and takes deeper top and bottom
+     padding. 80% of 335 leaves 220px inside, and the donut is 210. */
+  #mangaroa .mang-right .panel { max-width: 80%; margin-inline: auto; padding: 42px 24px 38px; }
+}
+/* the donut and its key sit on one row and take only the width they need */
+/* the land-cover donut stacks above its legend rather than sitting beside it */
+.mang-right .donut-wrap { flex-direction: column; align-items: center; gap: 20px; margin-top: 16px; }
+.mang-right .legend { align-self: center; }
+.mang-right .donut { width: clamp(126px, 13vw, 160px); }
+.mang-right .legend { font-size: 13px; line-height: 1.4; }
+.mang-right .legend li { margin-bottom: 8px; }
+@media (max-width: 820px) { .imgstats--3 { grid-template-columns: 1fr; } }
+.imgstat {
+  background: var(--white); border: 1px solid var(--line); border-radius: 4px;
+  overflow: hidden; display: flex; flex-direction: column; box-shadow: 2px 2px 4px rgba(30, 58, 31, .10);
+}
+/* every card surface lifts on hover, the same amount everywhere */
+.imgstat, .card, .step, .principle, .panel, .ob-card, .numcard {
+  transition: transform 260ms var(--ease), box-shadow 260ms var(--ease);
+}
+.imgstat:hover, .card:hover, .step:hover, .principle:hover, .panel:hover,
+.ob-card:hover, .numcard:hover {
+  transform: translateY(-4px); box-shadow: 2px 8px 18px rgba(30, 58, 31, .16);
+}
+@media (prefers-reduced-motion: reduce) {
+  .imgstat, .card, .step, .principle, .panel, .ob-card, .numcard { transition: none; }
+  .imgstat:hover, .card:hover, .step:hover, .principle:hover, .panel:hover,
+  .ob-card:hover, .numcard:hover { transform: none; }
+}
+.imgstat img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.imgstat-body { padding: 18px 18px 20px; display: flex; flex-direction: column; flex: 1; }
+.imgstat .eyebrow { font-size: 11px; letter-spacing: .14em; color: #BEBE8A; margin: 0 0 8px; }
+.imgstat .n { font-family: var(--serif); font-size: clamp(26px, 3vw, 36px); line-height: 1; color: #1e3a1f; }
+.imgstats--3 .n { font-size: clamp(19px, 1.66vw, 23px); white-space: nowrap; }
+.imgstat .l { font-size: 13.5px; line-height: 1.5; color: var(--text-mid); margin-top: 8px; }
+/* a card that links out pins its Website link to the foot, styled as the giftee cards' */
+.imgstat .site { margin-top: auto; padding-top: 14px; font-size: 13.5px; font-weight: 500; color: var(--green-light); text-decoration: none; }
+.imgstat .site:hover { text-decoration: underline; }
+
+/* a block standing on its own lighter ground, white against the section's
+   cream. Used by "Three ways we create impact" and by "What We Steward". */
+.impact-band {
+  background: var(--white); border-radius: 4px;
+  margin: 86px 0 0;
+}
+/* "What We Steward" is a white section rather than a card: it runs the full
+   width of the page, meets the title band above (which fades to white for it)
+   and hands back to the section's cream at "Four pathways". The negative
+   margins take it out past the 1120px wrap; the side padding puts the content
+   back on that measure. */
+#endowment { padding-top: 0; overflow-x: clip; }
+#endowment .impact-band {
+  margin: 0 calc(50% - 50vw);
+  margin-top: 0;
+  margin-bottom: 0;
+  border-radius: 0;
+  padding: clamp(44px, 7vh, 84px) calc((100vw - min(1120px, 100vw - var(--gut) * 2)) / 2) clamp(64px, 9vh, 110px);
+}
+@media (max-width: 700px) {
+  #endowment .impact-band { padding-top: clamp(36px, 6vh, 56px); padding-bottom: clamp(48px, 7vh, 72px); }
+}
+.impact-band {
+  padding: clamp(36px, 5vh, 56px) clamp(20px, 2.6vw, 38px) clamp(42px, 5.6vh, 64px);
+}
+/* and rise into place one after another as the reader reaches them. The
+   reveal drives `translate`, not `transform`, so the hover lift keeps its own
+   260ms rather than inheriting the slower reveal timing. */
+#approach .steps .step {
+  opacity: 0; translate: 0 14px;
+  transition: opacity 700ms var(--ease), translate 700ms var(--ease),
+              transform 260ms var(--ease), box-shadow 260ms var(--ease);
+}
+#approach .steps .step.is-shown { opacity: 1; translate: 0 0; }
+#approach .steps .step:nth-child(2) { transition-delay: .12s; }
+#approach .steps .step:nth-child(3) { transition-delay: .24s; }
+@media (prefers-reduced-motion: reduce) {
+  #approach .steps .step { opacity: 1; translate: none; transition: none; transition-delay: 0s; }
+}
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: clamp(11px, 1.44vw, 18px); margin-top: 34px; }
+/* one card per row on a phone: at 210px minimum these go two up around 500px,
+   where three and four lines of copy each leave them too narrow to read */
+@media (max-width: 700px) { .steps { grid-template-columns: 1fr; } }
+.step { background: var(--tan-light); border-radius: 4px; padding: 24px; box-shadow: 2px 2px 4px rgba(30, 58, 31, .10); }
+/* the frame sets the numerals in bold sans, in the terracotta, not serif sage */
+.step .no { font-size: 24px; font-weight: 700; color: #9E7F61; line-height: 1; }
+/* the numeral and its icon share the top line of the card */
+/* frame 9 names the managers inline in the sentence, not as a list */
+/* the frame sets the NZ link as a filled button across the card, label in
+   white and underlined. Fill and label are the frame's own values. */
+.nzbtn {
+  display: block; margin: 18px 0 0; padding: 13px 16px;
+  background: #D9C0A9; border-radius: 10px;
+  color: #fff; font-size: 14.5px; font-weight: 600; text-align: center;
+  text-decoration: underline; text-underline-offset: 3px;
+  transition: background 200ms var(--ease);
+}
+.nzbtn:hover, .nzbtn:focus-visible { background: #CFB199; }
+@media (prefers-reduced-motion: reduce) { .nzbtn { transition: none; } }
+.fundlink { color: var(--green-mid); text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
+.fundlink:hover { color: #1e3a1f; }
+.step .t { font-size: 11px; font-weight: 600; letter-spacing: .13em; text-transform: uppercase; margin: 12px 0 7px; }
+/* the one eyebrow that sits inside a step reads as a second kicker, so it
+   takes the .t size and tracking rather than the 14px/.18em band eyebrow */
+.step .eyebrow { font-size: 11px; letter-spacing: .13em; }
+.step h4 { font-size: 16px; font-weight: 600; margin: 12px 0 8px; }
+/* GIVE / DEVELOP / INVEST read as labels in the frame, not sentence-case headings */
+#approach .steps h4 { font-size: 17.3px; letter-spacing: .1em; text-transform: uppercase; color: #1e3a1f; margin: 13px 0 9px; }
+.step p { font-size: 14px; line-height: 1.5; color: var(--text-mid); margin: 0; }
+
+/* six columns, each card spanning two, so the fifth principle leaves the last
+   row one card short and the pair can start half a card in. Card 4 opening at
+   column 2 puts the two of them under the middle of the three above. */
+/* flush left, and wide enough that every title holds one line. The longest,
+   "Value place and depth of impact", needs 249px plus 40px of padding, so a
+   card has to clear 289px and the row 3x that plus two gaps. The 1000px cap
+   keeps a little inset on wide screens without taking the cards under it. */
+.principles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 18px); margin: 48px auto 0; max-width: min(100%, 1000px); }
+.principles > .principle { grid-column: span 2; }
+.principles > .principle:nth-child(4) { grid-column: 2 / span 2; }
+@media (max-width: 900px) {
+  .principles { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; }
+  .principles > .principle, .principles > .principle:nth-child(4) { grid-column: auto; }
+  /* five into two leaves the last one alone, so it takes the row */
+  .principles > .principle:nth-child(5) { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) { .principles { grid-template-columns: 1fr; } }
+/* the three ways stay centred, their copy being one line each. The principles
+   run to three and four lines, where a ragged centre is harder to read. */
+#approach .steps .step { text-align: center; }
+.principle { background: var(--green-pale); border-radius: 4px; padding: 22px 20px; box-shadow: 2px 2px 4px rgba(30, 58, 31, .10); }
+.principle .no { font-size: 24px; font-weight: 700; color: #9E7F61; line-height: 1; }
+.principle h4 { font-size: 16px; font-weight: 600; color: #1e3a1f; margin: 12px 0 8px; }
+.principle p { font-size: 14px; line-height: 1.5; color: var(--text-mid); margin: 0; }
+/* between 900 and 1050 the row is already full width and the cards still land
+   under the 289px the longest title needs, so the title gives up 2px and the
+   cards 4px of side padding to hold one line */
+@media (min-width: 901px) and (max-width: 1050px) {
+  .principle { padding: 22px 16px; }
+  .principle h4 { font-size: 14px; }
+}
+
+.summary-band { background: #BEBE8A; border-radius: 4px; padding: 22px 26px; margin-top: 18px; box-shadow: 2px 2px 4px rgba(30, 58, 31, .10); }
+.summary-band .kicker { color: #1e3a1f; }
+.summary-band p { margin: 0; font-size: 14.5px; line-height: 1.55; color: #23331f; }
+
+.purposes { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: clamp(20px, 3vw, 40px); margin-top: 60px; }
+.purpose { padding-top: 0; }
+/* trying the purposes as circles (was 3/2 at a 4px radius). One line back
+   to rectangles: aspect-ratio 3 / 2 and border-radius 4px. */
+.purpose img { width: 85%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; display: block; margin: 0 auto 18px; }
+.purpose { text-align: center; }
+.purpose h4 { font-family: var(--serif); font-size: 28px; color: #1e3a1f; margin: 0 0 8px; font-weight: 400; }
+.purpose p { font-size: 14px; line-height: 1.55; color: var(--text-mid); margin: 0; }
+/* on a phone the purposes stack, so each gets a shorter measure under its
+   circle and three times the air before the next one */
+@media (max-width: 700px) {
+  .purposes { gap: 60px; }
+  .purpose p { max-width: 268px; margin: 0 auto; }
+}
+
+.tl-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: clamp(16px, 2.4vw, 30px); margin-top: 30px; }
+.tl-item { border-top: 2px solid var(--tan); padding-top: 12px; }
+.tl-item .y { font-size: 12.5px; font-weight: 600; letter-spacing: .12em; color: var(--green-mid); }
+.tl-item p { font-size: 13.5px; line-height: 1.5; color: var(--text-mid); margin: 8px 0 0; }
+
+.obs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: clamp(20px, 3vw, 40px); margin-top: 28px; }
+.ob { border-top: 2px solid var(--tan); padding-top: 14px; }
+.ob h4 { font-size: 15.5px; font-weight: 600; margin: 0 0 8px; }
+.ob p { font-size: 14px; line-height: 1.55; color: var(--text-mid); margin: 0; }
+/* the fourth cell in that row is a solid card, as the Figma has it */
+.ob-card { border-top: 0; background: #1e3a1f; border-radius: 4px; padding: 22px 20px; box-shadow: 2px 2px 4px rgba(30, 58, 31, .10); }
+/* stacked on a phone it follows a paragraph rather than sitting beside one, so
+   it needs its own lead-in. On desktop it shares a row and must stay level. */
+@media (max-width: 700px) {
+  .ob-card { margin-top: 24px; }
+  /* stacked, each observation needs room from the one above rather than the
+     20px the grid clamp floors at */
+  .obs { gap: 44px; }
+  .ob { padding-top: 18px; }
+}
+.ob-card h4 { color: #fff; }
+.ob-card p { color: #c5d3c3; }
+/* the five fund holders get the same treatment as Ma Earth's matching pool:
+   a titled white box running the full width of the column */
+.logostrip--wide { margin-top: 34px; }
+/* space-between spreads them anyway, so the gap is a floor. The larger strip
+   padding took the row under the five logos' combined width at 1024. */
+.logostrip--wide .logostrip-row { justify-content: space-between; gap: clamp(16px, 2.2vw, 40px); }
+.logostrip--wide img { height: 44px; }
+/* the Gift Trust mark stacks, so height alone leaves it reading half-size */
+.logostrip--wide img.tall { height: 68px; }
+@media (max-width: 900px) { .logostrip--wide .logostrip-row { justify-content: space-around; } }
+@media (max-width: 560px) { .logostrip--wide img { height: 30px; } .logostrip--wide img.tall { height: 46px; } }
+/* both strips stack one mark per row on a phone, every mark a size up on the
+   old wrapped layout. Ma Earth keeps its height: it is a wide horizontal lockup,
+   so it already reads largest of the set. Placed last so it beats the 560px
+   sizes above. */
+@media (max-width: 700px) {
+  .logostrip-row, .logostrip--wide .logostrip-row {
+    display: grid; grid-template-columns: 1fr; place-items: center;
+    gap: 40px;
+  }
+  .logostrip img { height: 44px; }
+  .logostrip img.me, .logostrip--wide img.me { height: 30px; }
+  .logostrip img.tall { height: 69px; }
+  .logostrip img.naia { height: 94px; }
+  .logostrip--wide img { height: 38px; }
+  .logostrip--wide img.tall { height: 58px; }
+  .logostrip .eyebrow { margin-bottom: 48px; }
+  /* matching pool, one per row: the two horizontal lockups are sized by width
+     so Biome and Ma Earth read as one measure, the stacked marks come up to
+     sit with them, and Biome's tall emblem gets extra air beneath it */
+  .logostrip:not(.logostrip--wide) img,
+  .logostrip:not(.logostrip--wide) img.me { width: min(168px, 64%); height: auto; }
+  .logostrip:not(.logostrip--wide) .logostrip-row > a { width: 100%; justify-content: center; }
+  /* Biome closes the list on a phone, with its tall emblem's extra air above it */
+  .logostrip:not(.logostrip--wide) .logostrip-row > a:first-child { order: 1; margin-top: 16px; }
+  .logostrip:not(.logostrip--wide) img.tall { width: auto; height: 86px; }
+  .logostrip:not(.logostrip--wide) img.naia { height: 118px; }
+  /* the five partners, one per row, get 60% more air between them */
+  .logostrip--wide .logostrip-row { row-gap: 64px; }
+}
+
+.kaupapa-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(28px, 4vw, 70px); align-items: start; }
+/* the map's top edge lines up with the cap-height of the h2, not with the
+   eyebrow above it — that offset is the eyebrow's line box plus its margin */
+.kaupapa-grid .nzmap-wrap { margin: 40px 0 0; max-width: 100%; }
+@media (max-width: 860px) { .kaupapa-grid { grid-template-columns: 1fr; } .kaupapa-grid .nzmap-wrap { margin-top: 20px; } }
+.place-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: clamp(20px, 3vw, 38px); margin-top: 40px; }
+.place h4 { font-size: 11px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase; color: #BEBE8A; margin: 0 0 12px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,.22); }
+.place ul { list-style: none; margin: 0; padding: 0; font-size: 14.5px; line-height: 1.7; }
+.place li span { color: #b9c7b7; font-size: 13px; }
+
+.fine { font-size: 12.5px; line-height: 1.5; color: var(--text-light); margin-top: 16px; }
+.features-note { margin-top: clamp(30px, 4vh, 46px); }
+.band-deep .fine { color: #93a691; }
+.logo-row { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin: 34px 0 30px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.logo-row img { height: 57px; width: auto; }   /* 30% up on 44px */
+/* the Mangaroa lockup is two lines deep, so it is sized on width, not height */
+.logo-row--mang img { height: auto; width: clamp(185px, 21.9vw, 287px); }  /* 15% down; the phone size is the id-prefixed rule above */
+.logo-row--mang { margin: 46px 0 56px; }
+/* twice the air above and below the Ma Earth lockup, and the lockup itself
+   15% up on the shared 57px */
+#ma-earth .logo-row { margin: 68px 0 60px; }
+/* Highlights sits closer to its cards: 30% off the 34px the .steps margin
+   collapses to. Only one chart-title is followed by .steps in this section. */
+#ma-earth .chart-title + .steps { margin-top: 24px; }
+#ma-earth .logo-row img { height: 65.6px; }
+
+
+/* ---- featured partners ----
+   A condensed take on the gifts-page feature: one main image, the essentials
+   beside it, and a strip of three landscape slots underneath. Half the detail
+   of the full gifts entry — no milestones, stats or pull quote. */
+.features { display: flex; flex-direction: column; gap: clamp(20px, 3vw, 36px); margin-top: 30px; }
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  grid-template-areas: "main body";
+  gap: clamp(20px, 2.6vw, 34px);
+  align-items: start;
+}
+.feature-main { grid-area: main; }
+.feature-main img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; display: block; }
+/* centred against the photograph, but the text itself stays left-aligned */
+.feature-body { grid-area: body; align-self: center; }
+.feature-tag {
+  font-size: 11px; font-weight: 600; letter-spacing: .15em; text-transform: uppercase;
+  color: #BEBE8A; margin: 0 0 10px;
+}
+.feature-body h3 {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(24px, 2.8vw, 34px); line-height: 1.12; margin: 0 0 10px; color: #1e3a1f;
+}
+.feature-sub { font-size: clamp(15px, 1.6vw, 17.5px); line-height: 1.55; color: var(--text-mid); margin: 0 0 20px; }
+.feature-body .meta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+/* .site was only sized inside .card, so here it was inheriting the 17px body */
+.feature-body .site { font-size: 15px; }
+
+.feature-points { list-style: none; margin: 0 0 20px; padding: 0; }
+.feature-points li {
+  position: relative; padding-left: 16px; margin-bottom: 8px;
+  font-size: 14.5px; line-height: 1.5; color: var(--text-mid);
+}
+.feature-points li::before {
+  content: ''; position: absolute; left: 0; top: .6em;
+  width: 5px; height: 5px; border-radius: 50%; background: var(--tan);
+}
+.feature-points b { color: var(--text-dark); font-weight: 600; }
+/* borrowed figures, held here only to test the shape — visibly not theirs */
+.ph-tag {
+  display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: .1em;
+  text-transform: uppercase; color: #46604e; background: rgba(132,158,140,.22);
+  border-radius: 3px; padding: 3px 9px; margin: 0 0 10px;
+}
+.feature-points.is-placeholder { opacity: .62; }
+.feature-points.is-placeholder li::before { background: var(--text-light); }
+
+@media (max-width: 760px) {
+  .feature { grid-template-columns: 1fr; grid-template-areas: "main" "body"; }
+}
+
+
+/* ---- gift filtering ---- */
+/* sits under the group label's hairline, above the filter row */
+.gf-note { margin-top: 14px; }
+.giftfilter { margin: 22px 0 6px; }
+.gf-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.gf-search {
+  display: inline-flex; align-items: center; gap: 9px; flex: 1 1 280px;
+  background: var(--white); border: 1px solid var(--line); border-radius: 999px;
+  padding: 9px 16px; color: var(--text-light);
+}
+.gf-search input { border: 0; outline: 0; background: none; font: inherit; font-size: 14.5px; color: var(--text-dark); width: 100%; }
+#gf-theme {
+  border: 1px solid var(--line); border-radius: 999px; background: var(--white);
+  padding: 9px 14px; font: inherit; font-size: 14.5px; color: var(--text-dark); cursor: pointer;
+}
+.gf-count { font-size: 13.5px; color: var(--text-light); margin-left: auto; }
+.gf-years { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.yr {
+  border: 1px solid var(--line); background: var(--white); color: var(--text-mid);
+  border-radius: 999px; padding: 6px 14px; font: inherit; font-size: 13px; cursor: pointer;
+  transition: background var(--beat) var(--ease), color var(--beat) var(--ease);
+}
+.yr:hover { border-color: var(--green-light); }
+.yr.on { background: #1e3a1f; border-color: #1e3a1f; color: #fff; }
+/* ongoing relationships read as a separate kind of filter, not another year */
+.yr-active { border-style: dashed; color: var(--green-mid); }
+/* a year nothing matches is dimmed rather than removed, so the run of years
+   still reads as a sequence */
+.yr.is-empty { opacity: .38; }
+.yr.is-empty:hover { border-color: var(--line); cursor: default; }
+.yr-active.on { border-style: solid; }
+.card { position: relative; }
+.year-badge {
+  position: absolute; top: 10px; right: 10px; z-index: 1;
+  background: #1e3a1f; color: #fff; font-size: 12px; font-weight: 600;
+  letter-spacing: .06em; border-radius: 999px; padding: 3px 10px;
+}
+/* a relationship that predates the reporting year reads quieter */
+.year-badge.prior {
+  background: rgba(20, 30, 20, .55); font-weight: 400; backdrop-filter: blur(4px);
+}
+.card[hidden] { display: none !important; }
+.gf-empty { font-size: 15px; color: var(--text-light); margin-top: 26px; }
+
+/* ---- principle tiles ---- */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: clamp(16px, 2vw, 26px); margin-top: 44px; }
+.tile { background: var(--tan-light); border-radius: 4px; padding: 26px 24px; }
+.tile h3 { font-family: var(--sans); font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+.tile p { font-size: 14.5px; line-height: 1.55; color: var(--text-mid); margin: 0; }
+
+/* a banner image that the section colour washes down into, so it arrives
+   rather than starting at a hard edge. The fade is short on purpose — a
+   sixth of the image — and uses the band's own ground colour. */
+.fadeband { position: relative; border-radius: 4px; overflow: hidden; margin-bottom: 34px; }
+.fadeband img { display: block; width: 100%; }
+.fadeband::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 0; height: 13%;
+  background: linear-gradient(180deg, var(--fade-from, #faf7f2) 0%, rgba(250, 247, 242, 0) 100%);
+  pointer-events: none;
+}
+
+/* ---- newsletter band ---- */
+/* anatomy borrowed from impact.mangaroa.org's sign-up block: photo ground,
+   gold eyebrow, one serif line, then the fields. The cover photo comes back
+   here on purpose, so the report opens and closes on the same river. */
+.nl-band { text-align: center; }
+.nl-band .bg::after { background: linear-gradient(180deg, rgba(15,28,16,.52), rgba(15,28,16,.62)); }
+.nl-band .eyebrow { color: #fff; }
+.nl-band h2 { font-size: clamp(30px, 4.4vw, 52px); margin: 0 0 18px; color: #fff; }
+.nl-band .lede { color: #dfe6dd; max-width: 46ch; margin: 0 auto 30px; }
+.nl-form { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; max-width: 780px; margin: 60px auto 0; }
+.nl-form input {
+  flex: 1 1 220px; min-width: 0; padding: 17px 24px; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.45); background: transparent; color: #fff;
+  font: inherit; font-size: 15px;
+}
+.nl-form input::placeholder { color: rgba(255,255,255,.72); }
+.nl-form input:focus { outline: 2px solid #fff; outline-offset: 2px; border-color: transparent; }
+.nl-btn {
+  flex: 0 0 auto; padding: 17px 34px; border-radius: 999px; border: 0;
+  background: #fff; color: #1e3a1f; font: inherit; font-size: 15px; font-weight: 600;
+  text-decoration: none; display: inline-flex; align-items: center; cursor: pointer;
+}
+.nl-btn:hover { background: #faf7f2; }
+.nl-status { color: #e4ece2; font-size: 14.5px; min-height: 1.4em; margin: 18px auto 0; max-width: 46ch; }
+.nl-status.is-error { color: #f0c9b4; }
+.nl-form button[disabled] { opacity: .6; cursor: default; }
+/* ---- footer, after the email template ---- */
+footer { background: #1c1c1c; color: #b4b4b4; padding: clamp(52px, 8vh, 84px) max(5vw,20px); }
+/* laid out like Ma Earth's: the mark and the social buttons on the left, the
+   links in a column on the right, a hairline above the address line */
+footer .wrap { display: block; text-align: left; }
+.foot-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(32px, 6vw, 90px); align-items: start; }
+.foot-logo { width: clamp(150px, 17vw, 200px); height: auto; margin: 0 0 30px; display: block; }
+.foot-cols { display: flex; gap: clamp(36px, 6vw, 86px); }
+.foot-col { display: flex; flex-direction: column; gap: 12px; }
+.foot-col h3 { font-family: Inter,"Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14.5px; font-weight: 700; color: #fff; margin: 0 0 4px; }
+.foot-col a { font-size: 14.5px; color: #b4b4b4; text-decoration: none; transition: color 200ms cubic-bezier(.22,1,.36,1); }
+.foot-col a:hover { color: #BEBE8A; }
+/* the signup repeats the band's form on the dark ground. Scoped under `footer`
+   so it outranks the .nl-form and .nl-status rules further down the sheet
+   rather than depending on source order. */
+.foot-signup { margin: 0 0 30px; max-width: 420px; }
+.foot-signup-h { font-size: 15px; font-weight: 600; color: #fff; margin: 0 0 14px; }
+footer .nl-form { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-start; max-width: 420px; margin: 0; }
+footer .nl-form input {
+  flex: 1 1 210px; min-width: 0; padding: 13px 16px; border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .04);
+  color: #fff; font: inherit; font-size: 14.5px;
+}
+footer .nl-form input::placeholder { color: rgba(255, 255, 255, .45); }
+footer .nl-form input:focus { outline: 2px solid #BEBE8A; outline-offset: 1px; border-color: transparent; }
+footer .nl-btn { padding: 13px 24px; border-radius: 4px; font-size: 14.5px; }
+footer .nl-status { color: #b4b4b4; font-size: 13.5px; margin: 12px 0 0; max-width: 420px; min-height: 0; }
+footer .nl-status.is-error { color: #f0c9b4; }
+@media (max-width: 560px) {
+  footer .nl-form { flex-direction: column; }
+  footer .nl-form input { flex: 0 0 auto; width: 100%; }
+  footer .nl-btn { justify-content: center; text-align: center; }
+}
+
+.foot-bottom {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px;
+  margin-top: clamp(38px, 6vh, 62px); padding-top: clamp(22px, 3vh, 30px);
+  border-top: 1px solid rgba(255, 255, 255, .12);
+}
+@media (max-width: 640px) {
+  .foot-top { grid-template-columns: 1fr; row-gap: 56px; }
+  .foot-bottom { flex-direction: column; }
+}
+.foot-nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.foot-nav a {
+  color: #fff; text-decoration: underline; text-underline-offset: 4px;
+  font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+}
+.foot-nav a:hover { color: #BEBE8A; }
+.foot-nav span { color: rgba(255,255,255,.35); }
+.foot-social { display: flex; gap: 12px; }
+.foot-social a {
+  width: 38px; height: 38px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(255, 255, 255, .07); color: #d0d0d0;
+  transition: background 200ms cubic-bezier(.22,1,.36,1), color 200ms cubic-bezier(.22,1,.36,1);
+}
+.foot-social a:hover { background: rgba(255, 255, 255, .15); color: #fff; }
+.foot-left { display: flex; flex-direction: column; gap: 6px; }
+.foot-copy { font-size: 13px; color: #a8a8a8; margin: 0; }
+.foot-addr { font-size: 13px; color: #a8a8a8; margin: 0; }
+.foot-meta { font-size: 12.5px; color: #8a8a8a; margin: 0; }
+footer{font-family:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;padding-left:0!important;padding-right:0!important}
+footer *{box-sizing:border-box}
+footer .wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,20px)}
+footer p{line-height:1.5}
+footer a{text-decoration:none}
+</style></head><body>
 <!-- BIOME HUI 2027 - page body, v3 layout (details strip). Scoped under .hui27. Fuller copy than the A4 PDF. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,7 +1083,7 @@
    PICTURE: winter tree planting at Mangaroa, logo centred
    COLOUR and TYPE: Biome green, tan labels, light grey cards with dark grey outlines; Tiempos Headline + Inter
    LAYOUT: centred title; invitation + inquiries card left; Mangaroa, living hui and RSVP card right; key details strip at the foot */
-.hui27{--green:#244B3A;--card:#F5F7F5;--band:#F3F5F3;--sage:#BEBE8A;--tan:#9E7F61;--ink:#333;--rule:#D8E2DA;--line:#3F3F3F;--paper:#fff;
+.hui27{--green:#244B3A;--pale:#EAF2EC;--card:#F5F7F5;--band:#F3F5F3;--sage:#BEBE8A;--tan:#9E7F61;--ink:#333;--rule:#D8E2DA;--line:#3F3F3F;--paper:#fff;
   --serif:"Tiempos Headline","Newsreader",Georgia,"Times New Roman",serif;--sans:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;
   color:var(--ink);background:var(--paper);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 .hui27 *{box-sizing:border-box;min-width:0}
@@ -47,17 +1117,14 @@
 @media (max-width:640px){.hui27 .cover{min-height:88svh}}
 @media (prefers-reduced-motion:reduce){.hui27 .mark,.hui27 .cover h1,.hui27 .cover .sub,.hui27 .scroll-cue,.hui27 .scroll-cue svg{animation:none}}
 html{scroll-behavior:smooth}
+body{background:#1c1c1c}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-.hui27 .cover .lead{margin:0 auto 26px;max-width:34ch;font:500 clamp(17px,1.9vw,22px)/1.45 var(--sans);color:#eef2ec;text-wrap:balance}
+.hui27 .cover .lead{margin:0 auto 26px;max-width:640px;font:500 clamp(17px,1.9vw,22px)/1.45 var(--sans);color:#eef2ec;text-wrap:balance}
 
 /* invitation band - same anatomy as the Kia ora letter on impact.biometrust.earth */
-.hui27 .band{position:relative;overflow:hidden;padding:clamp(64px,11vh,132px) 0 clamp(150px,22vh,280px)}
+.hui27 .band{position:relative;overflow:hidden;padding:clamp(64px,11vh,132px) 0 clamp(56px,9vh,96px)}
 .hui27 .band>.wrap{position:relative;z-index:1}
-.hui27 .deco{position:absolute;z-index:0;pointer-events:none;user-select:none}
-.hui27 .deco img{display:block;width:100%;height:auto}
-.hui27 .deco-ponga{right:0;bottom:-4%;width:clamp(414px,50.6vw,759px);opacity:.62;
-  -webkit-mask-image:linear-gradient(90deg,transparent 6%,rgba(0,0,0,.35) 38%,#000 72%);mask-image:linear-gradient(90deg,transparent 6%,rgba(0,0,0,.35) 38%,#000 72%)}
 .hui27 h2.kia{font:400 clamp(30px,4.6vw,52px)/1.1 var(--serif);color:#1a1a1a;font-style:normal;letter-spacing:-.01em;margin:0 0 30px}
 .hui27 .letter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,4vw,64px)}
 .hui27 .letter p{max-width:54ch;color:#1a1a1a}
@@ -66,35 +1133,42 @@ html{scroll-behavior:smooth}
 .hui27 .letter .q{font:italic 400 clamp(21px,2.2vw,24px)/1.35 var(--serif);color:var(--green)}
 .hui27 .scroll-cue--inline{position:relative;left:auto;right:auto;bottom:auto;margin:clamp(48px,7vh,88px) auto 0;color:#4a6b47;animation:none}
 .hui27 .scroll-cue--inline span{opacity:.75}
-@media (max-width:900px){.hui27 .deco-ponga{display:none}.hui27 .band{padding-bottom:clamp(56px,9vh,96px)}}
 @media (max-width:760px){.hui27 .letter{grid-template-columns:1fr;row-gap:0}.hui27 .letter>div+div{margin-top:20px}}
-.hui27 #programme{padding-top:clamp(48px,6vw,80px)}
 
-/* two-column body */
-.hui27 .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(32px,5vw,64px);align-items:start;padding-bottom:clamp(48px,6vw,80px)}
-.hui27 .main{display:flex;flex-direction:column;gap:clamp(32px,4vw,48px)}
+/* four inquiries - one row each, fading in on scroll */
+.hui27 .inq{padding:clamp(56px,9vh,110px) 0}
+.hui27 .inq h2.kia{margin-bottom:clamp(20px,3vw,36px)}
+.hui27 .irow{display:grid;grid-template-columns:120px minmax(0,300px) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:baseline;padding:clamp(22px,3vw,32px) 0;border-top:1px solid var(--rule)}
+.hui27 .irow:last-child{border-bottom:1px solid var(--rule)}
+.hui27 .irow h3{font:400 clamp(24px,2.6vw,32px)/1.15 var(--serif);color:var(--green);letter-spacing:-.01em}
+.hui27 .irow p.desc{font-size:17px;line-height:1.65;max-width:60ch}
+.hui27 .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.hui27 .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.hui27 .reveal{opacity:1;transform:none;transition:none}}
+@media (max-width:760px){.hui27 .irow{grid-template-columns:minmax(0,1fr);gap:6px}.hui27 .irow p.desc{margin-top:6px}}
 
-/* inquiries card */
-.hui27 .inquiries{padding:clamp(22px,3vw,32px) clamp(20px,3vw,32px) 8px}
-.hui27 .inquiries h2{padding-bottom:16px}
-.hui27 .row{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(16px,3vw,32px);padding:22px 0;border-top:1px solid var(--rule)}
-.hui27 .row h3{font:500 clamp(21px,2.1vw,24px)/1.2 var(--serif);color:var(--green);letter-spacing:-.01em;margin-top:6px}
-.hui27 .row .strap{font:italic 400 16px/1.4 var(--serif);color:#555;margin-top:4px}
-.hui27 .row p.desc{font-size:16px;line-height:1.6}
+/* horizontal sections: heading left, words right */
+.hui27 .hband{padding:clamp(56px,9vh,110px) 0}
+.hui27 .hband.pale{background:var(--pale)}
+.hui27 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(28px,6vw,96px);align-items:start}
+.hui27 .split h2.kia{margin:0}
+.hui27 .split .label{margin-bottom:14px}
+.hui27 .split p+p{margin-top:18px}
+.hui27 .split .words p{max-width:58ch;color:#1a1a1a}
+.hui27 .split .words .lede{font:500 clamp(18px,1.9vw,21px)/1.6 var(--sans);color:#444}
+.hui27 .mlogo{width:150px;height:auto;display:block;margin-bottom:26px}
+@media (max-width:760px){.hui27 .split{grid-template-columns:minmax(0,1fr)}}
 
-/* sidebar */
-.hui27 .side{display:flex;flex-direction:column;gap:clamp(28px,3vw,36px)}
-.hui27 .side .label{margin-bottom:10px}
-.hui27 .side p{font-size:16px;line-height:1.6}
-.hui27 .side p+p{margin-top:12px}
-.hui27 .mlogo{width:110px;height:auto;display:block;margin-bottom:22px}
-.hui27 .rsvp{padding:22px}
-.hui27 .btn{display:flex;justify-content:center;align-items:center;gap:10px;min-height:46px;margin-top:16px;padding:12px 22px;border-radius:999px;
-  background:var(--green);color:#fff!important;font:600 15px/1 var(--sans);text-decoration:none!important;transition:transform .2s ease,background .2s ease}
-.hui27 .btn:hover{background:#1c3d2f;transform:translateY(-1px)}
-.hui27 .side p.email{margin-top:12px;font-size:13px;color:#888}
-.hui27 .email strong{color:#777;font-weight:600}
-.hui27 .email a{color:#777}
+/* RSVP banner */
+.hui27 .rsvp-band{background:var(--green);color:#fff;text-align:center;padding:clamp(64px,10vh,120px) 0}
+.hui27 .rsvp-band .label{color:var(--sage)}
+.hui27 .rsvp-band h2{font:400 clamp(34px,5vw,56px)/1.1 var(--serif);color:#fff;letter-spacing:-.01em;margin:14px 0 16px}
+.hui27 .rsvp-band h2 em{font-style:italic}
+.hui27 .rsvp-band p{color:#dfe7dd;max-width:46ch;margin:0 auto}
+.hui27 .btn{display:inline-flex;align-items:center;gap:10px;margin-top:30px;padding:17px 34px;border-radius:999px;background:#fff;color:var(--green)!important;font:600 16px/1 var(--sans);text-decoration:none!important;transition:background .2s ease,transform .2s ease}
+.hui27 .btn:hover{background:#EAF2EC;transform:translateY(-1px)}
+.hui27 .rsvp-band p.email{margin-top:22px;font-size:14px;color:#b9c8b6}
+.hui27 .rsvp-band .email a{color:#fff}
 
 /* key details strip */
 .hui27 .strip{background:var(--band);padding:clamp(28px,4vw,44px) 0}
@@ -133,7 +1207,6 @@ html{scroll-behavior:smooth}
   </header>
 
   <section class="band" id="invitation">
-    <div class="deco deco-ponga" aria-hidden="true"><img src="img/botanical-ponga.webp" alt=""></div>
     <div class="wrap">
       <h2 class="kia">An Invitation to Gather</h2>
       <div class="letter">
@@ -155,54 +1228,67 @@ html{scroll-behavior:smooth}
     </div>
   </section>
 
-  <div class="wrap" id="programme">
-    <div class="body">
-      <div class="main">
-        <section class="card inquiries">
-          <h2>Four Interconnected Inquiries</h2>
-          <div class="row">
-            <div><p class="label">Tue 23 Feb</p><h3>Land Regeneration</h3><p class="strap">Restoring our relationship with the living world</p></div>
-            <p class="desc">Land stewards, ecological practitioners and community leaders share what it takes to restore soil, water, biodiversity and food systems. We'll explore practical approaches to regeneration, intergenerational stewardship and collaboration across landscapes.</p>
-          </div>
-          <div class="row">
-            <div><p class="label">Wed 24 Feb</p><h3>Frontier Ecology</h3><p class="strap">Recognising what matters</p></div>
-            <p class="desc">How satellites, AI and measurement tools can support life systems. We'll share emerging tools, methods and practical experience, and ask how measurement can better serve the living world.</p>
-          </div>
-          <div class="row">
-            <div><p class="label">Thu 25 Feb</p><h3>Regenerative Finance</h3><p class="strap">Resourcing a flourishing future</p></div>
-            <p class="desc">How philanthropy, investment and new financial tools can resource long-term regeneration. Featuring <a href="https://maearth.com">Ma Earth</a>'s upcoming Aotearoa campaign, with time for funders, practitioners and partners to explore how capital, knowledge and relationships can back regenerative projects.</p>
-          </div>
-          <div class="row">
-            <div><p class="label">Fri 26 Feb</p><h3>Regenerating Ourselves</h3><p class="strap">Becoming the humans the future needs</p></div>
-            <p class="desc">Cultivating the capacities, relationships and ways of being that help people of every age learn, evolve and thrive across generations. Educators, rangatahi, cultural practitioners and community leaders come together to ask how we keep growing in a fast-changing world.</p>
-          </div>
-        </section>
+  <section class="inq" id="programme">
+    <div class="wrap">
+      <h2 class="kia reveal">Four Interconnected Inquiries</h2>
+      <div class="irows">
+        <div class="irow reveal">
+          <p class="label">Tue 23 Feb</p>
+          <h3>Land Regeneration</h3>
+          <p class="desc">Land stewards, ecological practitioners and community leaders share what it takes to restore soil, water, biodiversity and food systems. We'll explore practical approaches to regeneration, intergenerational stewardship and collaboration across landscapes.</p>
+        </div>
+        <div class="irow reveal">
+          <p class="label">Wed 24 Feb</p>
+          <h3>Frontier Ecology</h3>
+          <p class="desc">How satellites, AI and measurement tools can support life systems. We'll share emerging tools, methods and practical experience, and ask how measurement can better serve the living world.</p>
+        </div>
+        <div class="irow reveal">
+          <p class="label">Thu 25 Feb</p>
+          <h3>Regenerative Finance</h3>
+          <p class="desc">How philanthropy, investment and new financial tools can resource long-term regeneration. Featuring <a href="https://maearth.com">Ma Earth</a>'s upcoming Aotearoa campaign, with time for funders, practitioners and partners to explore how capital, knowledge and relationships can back regenerative projects.</p>
+        </div>
+        <div class="irow reveal">
+          <p class="label">Fri 26 Feb</p>
+          <h3>Regenerating Ourselves</h3>
+          <p class="desc">Cultivating the capacities, relationships and ways of being that help people of every age learn, evolve and thrive across generations. Educators, rangatahi, cultural practitioners and community leaders come together to ask how we keep growing in a fast-changing world.</p>
+        </div>
       </div>
-
-      <aside class="side">
-        <section>
-          <a href="https://mangaroa.org" aria-label="Mangaroa Farms"><img class="mlogo" src="img/mangaroa-logo.png" alt="Mangaroa Farms" width="424" height="200"></a>
-          <p class="label">Hosted at Mangaroa</p>
-          <p><a href="https://mangaroa.org">Mangaroa Farms</a> is a working regenerative landscape in the Mangaroa Valley, near Wellington, bringing together ecological restoration, food production, education and community.</p>
-          <p>The whenua will be both our gathering place and a living part of our shared learning.</p>
-        </section>
-
-        <section>
-          <p class="label">A living hui</p>
-          <p>Each day offers its own inquiry. The deeper purpose lies in the connections between them.</p>
-          <p>Days combine facilitated conversations, listening walks, ecosystem mapping and time on the land, with farm-fresh kai, optional morning yoga, shared meals, waiata and evenings around the fire.</p>
-          <p>The aim is stronger relationships, a deeper understanding of one another's work, and new possibilities for sharing knowledge, resources and opportunities.</p>
-        </section>
-
-        <section class="card rsvp" id="rsvp">
-          <p class="label">RSVP</p>
-          <p>Pick your days and request a bed or travel support below.</p>
-          <a class="btn" href="https://forms.gle/xUamDdzJriXFbtjb9">RSVP for the hui <span aria-hidden="true">→</span></a>
-          <p class="email"><strong>Email us</strong> at <a href="mailto:events@biometrust.earth">events@biometrust.earth</a></p>
-        </section>
-      </aside>
     </div>
-  </div>
+  </section>
+
+  <section class="hband pale" id="living-hui">
+    <div class="wrap split reveal">
+      <div><h2 class="kia">A Living Hui</h2></div>
+      <div class="words">
+        <p class="lede">Each day offers its own inquiry. The deeper purpose lies in the connections between them.</p>
+        <p>Days combine facilitated conversations, listening walks, ecosystem mapping and time on the land, with farm-fresh kai, optional morning yoga, shared meals, waiata and evenings around the fire.</p>
+        <p>The aim is stronger relationships, a deeper understanding of one another's work, and new possibilities for sharing knowledge, resources and opportunities.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="hband" id="mangaroa">
+    <div class="wrap split reveal">
+      <div>
+        <a href="https://mangaroa.org" aria-label="Mangaroa Farms"><img class="mlogo" src="img/mangaroa-logo.png" alt="Mangaroa Farms" width="424" height="200"></a>
+        <h2 class="kia">Hosted at Mangaroa Farms</h2>
+      </div>
+      <div class="words">
+        <p class="lede"><a href="https://mangaroa.org">Mangaroa Farms</a> is a working regenerative landscape in the Mangaroa Valley, near Wellington, bringing together ecological restoration, food production, education and community.</p>
+        <p>The whenua will be both our gathering place and a living part of our shared learning.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rsvp-band" id="rsvp">
+    <div class="wrap reveal">
+      <p class="label">RSVP by 20 January 2027</p>
+      <h2>Join us <em>on the whenua</em></h2>
+      <p>Pick your days and request a bed or travel support in the form.</p>
+      <a class="btn" href="https://forms.gle/xUamDdzJriXFbtjb9">RSVP for the hui <span aria-hidden="true">→</span></a>
+      <p class="email">Questions? <a href="mailto:events@biometrust.earth">events@biometrust.earth</a></p>
+    </div>
+  </section>
 
   <section class="strip" aria-label="Key details">
     <div class="wrap">
@@ -216,7 +1302,126 @@ html{scroll-behavior:smooth}
   </section>
 </div>
 
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img class="foot-logo" src="img/biome-trust-logo.png" alt="Biome Trust">
+        <div class="foot-signup">
+          <p class="foot-signup-h">Get updates from the Biome ecosystem</p>
+          <form class="nl-form" novalidate>
+            <input type="email" name="email" placeholder="Enter your email" aria-label="Your email" autocomplete="email" required>
+            <button class="nl-btn" type="submit">Subscribe</button>
+          </form>
+          <p class="nl-status" role="status" aria-live="polite"></p>
+        </div>
+        <div class="foot-social">
+      <a href="https://www.instagram.com/biometrust.earth/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="https://www.facebook.com/biometrust.earth" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M15.2 8.4h-1.4a1.8 1.8 0 0 0-1.8 1.8v1.6h3l-.45 3h-2.55V21"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/company/biometrust/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 10.5v6M7.5 7.6v.1M11.5 16.5v-3.2a2 2 0 0 1 4 0v3.2"/></svg>
+      </a>
+      <a href="https://www.x.com/biometrust" target="_blank" rel="noopener" aria-label="X">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4l16 16M20 4L4 20"/></svg>
+      </a>
+      <a href="https://bsky.app/profile/biometrust.bsky.social" target="_blank" rel="noopener" aria-label="Bluesky">
+        <svg width="19" height="19" viewBox="0 0 568 501" fill="currentColor" aria-hidden="true"><path d="M123.121 33.664C188.241 82.553 258.281 181.681 284 234.873c25.719-53.192 95.759-152.32 160.879-201.209C491.866-1.612 568-28.906 568 57.946c0 17.345-9.945 145.713-15.778 166.555-20.275 72.453-94.155 90.933-159.875 79.748 114.875 19.551 144.097 84.311 80.986 149.071-119.86 122.992-172.272-30.859-185.702-70.281-2.462-7.227-3.614-10.608-3.631-7.733-.017-2.875-1.169.506-3.631 7.733-13.43 39.422-65.842 193.273-185.702 70.281-63.111-64.76-33.889-129.52 80.986-149.071-65.72 11.185-139.6-7.295-159.875-79.748C9.945 203.659 0 75.291 0 57.946 0-28.906 76.134-1.612 123.121 33.664Z"/></svg>
+      </a>
+        </div>
+      </div>
+      <nav class="foot-cols">
+        <div class="foot-col">
+          <h3>Explore</h3>
+          <a href="https://impact.biometrust.earth/#partners-title">Our Giftees</a>
+          <a href="https://impact.biometrust.earth/#approach-title">Our Approach</a>
+          <a href="https://impact.biometrust.earth/#endowment-title">Endowment</a>
+          <a href="https://impact.biometrust.earth/#numbers">Giving by Numbers</a>
+          <a href="https://biometrust.earth/about" target="_blank" rel="noopener">About Us</a>
+          <a href="https://biometrust.earth/contact" target="_blank" rel="noopener">Contact</a>
+        </div>
+        <div class="foot-col">
+          <h3>Our Initiatives</h3>
+          <a href="https://mangaroa.org">Mangaroa Farms</a>
+          <a href="https://maearth.com">Ma Earth</a>
+          <a href="https://impact.biometrust.earth/">Impact</a>
+        </div>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <div class="foot-left">
+        <p class="foot-copy">&copy; <span id="foot-year">2026</span> Biome Trust. All rights reserved.</p>
+        <p class="foot-addr">Biome Trust &middot; 52 Mangaroa Valley Road, Upper Hutt, WLG 5371</p>
+      </div>
+      <p class="foot-meta">Biome Hui 2027 &middot; 23&ndash;26 February 2027</p>
+    </div>
+  </div>
+</footer>
+
 <script>
 addEventListener('load',()=>setTimeout(()=>{for(const el of document.querySelectorAll('.hui27 .mark,.hui27 .cover h1,.hui27 .cover .sub,.hui27 .scroll-cue')){if(parseFloat(getComputedStyle(el).opacity)<.9){el.style.animation='none';el.style.opacity='1';el.style.transform='none'}}},3000));
+</script>
+<script>
+(()=>{const els=document.querySelectorAll('.hui27 .reveal');
+if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+els.forEach(e=>io.observe(e));
+setTimeout(()=>els.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)e.classList.add('in')}),3000);})();
+// Newsletter sign-up. Klaviyo's client endpoint takes the account's public
+// key, so nothing secret ships in the page; the list is Biome Trust's own
+// "Email List" (single opt-in).
+(() => {
+  const COMPANY = 'UZXSkU';
+  const LIST = 'UXun9v';
+  // two forms now, the band's and the footer's, so each finds its own status line
+  for (const form of document.querySelectorAll('form.nl-form')) wire(form);
+  function wire(form) {
+  const status = form.parentElement.querySelector('.nl-status');
+  const btn = form.querySelector('button');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = form.email.value.trim();
+    const first = form.first ? form.first.value.trim() : '';
+    status.classList.remove('is-error');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      status.textContent = 'Please enter a valid email address.';
+      status.classList.add('is-error');
+      return;
+    }
+    btn.disabled = true;
+    status.textContent = 'Signing you up…';
+    const profile = { type: 'profile', attributes: { email } };
+    if (first) profile.attributes.first_name = first;
+    try {
+      const res = await fetch('https://a.klaviyo.com/client/subscriptions/?company_id=' + COMPANY, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', revision: '2024-10-15' },
+        body: JSON.stringify({
+          data: {
+            type: 'subscription',
+            attributes: { profile: { data: profile } },
+            relationships: { list: { data: { type: 'list', id: LIST } } }
+          }
+        })
+      });
+      if (res.ok) {
+        form.reset();
+        status.textContent = 'Ngā mihi, you will hear from us soon.';
+      } else {
+        status.textContent = 'Something went wrong. Please try again, or sign up at biometrust.earth.';
+        status.classList.add('is-error');
+      }
+    } catch (err) {
+      status.textContent = 'Something went wrong. Please try again, or sign up at biometrust.earth.';
+      status.classList.add('is-error');
+    }
+    btn.disabled = false;
+  });
+  }
+})();
+
 </script>
 </body></html>
