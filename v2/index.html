@@ -301,7 +301,12 @@ body{background:#1c1c1c}
 .hui27 .rsvp-done h3{font:400 clamp(26px,3vw,34px)/1.2 var(--serif);color:var(--green);margin:10px 0 12px}
 .hui27 .rsvp-done .label{color:var(--tan)}
 .hui27 .rsvp-band>p.email{margin-top:28px}
-.hui27 .rsvp-form [hidden]{display:none!important}
+.hui27 .rsvp-form [hidden],.hui27 .rsvp-done[hidden]{display:none!important}
+.hui27 .rsvp-done{margin-top:24px;outline:none}
+.hui27 .btn--submit.is-done{opacity:1;background:var(--green)}
+.hui27 .btn--submit.is-done span{font-size:15px}
+.hui27 .rsvp-form :disabled{cursor:default}
+.hui27 .rsvp-form input:disabled+span{opacity:.75}
 @media (min-width:641px){.hui27 .valley{height:clamp(340px,52vh,560px)!important}}
 @media (max-width:640px){.hui27 .f-grid,.hui27 .f-grid--2{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -631,7 +636,11 @@ setTimeout(()=>els.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)e.cl
     btn.disabled=true; status.textContent='Sending…';
     try{
       await fetch(ACTION,{method:'POST',mode:'no-cors',body});
-      form.hidden=true; done.hidden=false; done.focus();
+      status.textContent='';
+      btn.innerHTML='Submitted <span aria-hidden="true">✓</span>';
+      btn.classList.add('is-done');
+      form.querySelectorAll('input,textarea').forEach(el=>el.disabled=true);
+      done.hidden=false; done.focus({preventScroll:true}); done.scrollIntoView({behavior:'smooth',block:'center'});
     }catch(err){
       status.textContent='Something went wrong. Please try again, or email events@biometrust.earth.';
       status.classList.add('is-error'); btn.disabled=false;
