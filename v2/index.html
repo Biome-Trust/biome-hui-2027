@@ -244,6 +244,8 @@ body{background:#1c1c1c}
 .hui27 .rsvp-band .rsvp-form p,.hui27 .rsvp-band .rsvp-done p{color:var(--ink);max-width:none;margin:0}
 .hui27 .f{display:flex;flex-direction:column;gap:9px;border:0;margin:0;padding:0;min-width:0}
 .hui27 .f-l{font:600 15px/1.4 var(--sans);color:#1a1a1a;padding:0}
+.hui27 fieldset.f>legend.f-l{margin-bottom:16px}
+.hui27 fieldset.f{gap:0}
 .hui27 .f-l i{color:var(--tan);font-style:normal}
 .hui27 .f-l em{font-style:normal;font-weight:400;color:#666}
 .hui27 .f-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -259,8 +261,10 @@ body{background:#1c1c1c}
 .hui27 .chips label:hover span{border-color:var(--green)}
 .hui27 .chips input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
 .hui27 .chips input:focus-visible+span{outline:3px solid var(--sage);outline-offset:2px}
-.hui27 .chips--days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.hui27 .chips--days span{flex-direction:column;align-items:flex-start;gap:2px;border-radius:10px;padding:12px 14px;height:100%;font-size:14px}
+.hui27 .chips--days{display:flex;flex-direction:column;gap:8px}
+.hui27 .chips--days label{display:block}
+.hui27 .chips--days span{display:flex;flex-direction:row;align-items:baseline;gap:18px;width:100%;border-radius:10px;padding:14px 18px;font-size:15.5px}
+.hui27 .chips--days b{flex:0 0 96px}
 .hui27 .chips--days b{font:600 11px/1.3 var(--sans);letter-spacing:.1em;white-space:nowrap;text-transform:uppercase;color:var(--tan)}
 .hui27 .chips--days input:checked+span b{color:var(--sage)}
 .hui27 .f-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;padding-top:4px}
@@ -274,7 +278,6 @@ body{background:#1c1c1c}
 .hui27 .rsvp-band>p.email{margin-top:28px}
 .hui27 .rsvp-form [hidden]{display:none!important}
 .hui27 .valley{height:clamp(340px,52vh,560px)!important}
-@media (max-width:900px){.hui27 .chips--days{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.hui27 .f-grid,.hui27 .f-grid--2{grid-template-columns:minmax(0,1fr)}}
 </style>
 
