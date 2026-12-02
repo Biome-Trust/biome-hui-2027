@@ -1178,6 +1178,10 @@ body{background:#1c1c1c}
 @media (min-width:1100px){.hui27 .mg h2.kia{white-space:nowrap;font-size:clamp(34px,3.05vw,46px)}}
 @media (max-width:760px){.hui27 .mg-logo{justify-content:flex-start;padding:56px max(5vw,20px) 0}.hui27 .mg .living-text{padding-top:28px}}
 
+/* full-bleed valley photo, same height as the RSVP banner */
+.hui27 .valley{height:var(--rsvp-h,520px);background:#244B3A url('img/mangaroa-valley.webp') center 38%/cover no-repeat}
+@media (max-width:760px){.hui27 .valley{height:300px}}
+
 /* RSVP banner */
 .hui27 .rsvp-band{background:var(--green);color:#fff;text-align:center;padding:clamp(64px,10vh,120px) 0}
 .hui27 .rsvp-band .label{color:var(--sage)}
@@ -1292,6 +1296,8 @@ body{background:#1c1c1c}
     </div>
   </section>
 
+  <div class="valley" role="img" aria-label="Aerial view of the Mangaroa and Whitemans valleys, Upper Hutt"></div>
+
   <section class="rsvp-band" id="rsvp">
     <div class="wrap reveal">
       <p class="label">RSVP by 20 January 2027</p>
@@ -1377,6 +1383,7 @@ body{background:#1c1c1c}
 addEventListener('load',()=>setTimeout(()=>{for(const el of document.querySelectorAll('.hui27 .mark,.hui27 .cover h1,.hui27 .cover .sub,.hui27 .scroll-cue')){if(parseFloat(getComputedStyle(el).opacity)<.9){el.style.animation='none';el.style.opacity='1';el.style.transform='none'}}},3000));
 </script>
 <script>
+(()=>{const r=document.querySelector('.hui27 .rsvp-band'),v=document.querySelector('.hui27 .valley');if(!r||!v)return;const f=()=>v.style.setProperty('--rsvp-h',r.offsetHeight+'px');f();addEventListener('resize',f);addEventListener('load',f);})();
 (()=>{const els=document.querySelectorAll('.hui27 .reveal');
 if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -8% 0px'});
