@@ -26,16 +26,32 @@
 .hui27 .card{background:var(--card);border:1px solid var(--line);border-radius:10px}
 .hui27 h2{font:italic 400 clamp(26px,3vw,34px)/1.15 var(--serif);color:var(--tan);letter-spacing:-.01em}
 
-/* hero */
-.hui27 .hero{position:relative;height:clamp(240px,34vw,420px);display:flex;align-items:center;justify-content:center;
-  background:#1b3a2d var(--hero) center 62%/cover no-repeat}
-.hui27 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,43,33,.2) 0%,rgba(20,43,33,.35) 60%,rgba(20,43,33,.55) 100%)}
-.hui27 .logo{position:relative;width:clamp(150px,22vw,230px);height:auto}
+/* cover - same anatomy as impact.biometrust.earth */
+.hui27 .cover{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:max(5vw,20px);color:#fff;overflow:hidden}
+.hui27 .cover-bg{position:absolute;inset:0;background:#1b3a2d var(--hero) center 62%/cover no-repeat}
+.hui27 .cover-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,28,16,.42) 0%,rgba(15,28,16,.52) 46%,rgba(15,28,16,.62) 100%)}
+.hui27 .cover-inner{position:relative;max-width:1120px;margin:0 auto;width:100%;text-align:center}
+.hui27 .mark{width:clamp(169px,15vw,193px);height:auto;display:block;margin:0 auto 52px}
+.hui27 .cover h1{font:400 clamp(46px,9vw,108px)/.98 var(--serif);letter-spacing:-.01em;color:#fff;margin:0 0 24px;text-wrap:balance}
+.hui27 .cover h1 em{font-style:italic}
+@media (max-width:560px){.hui27 .cover h1{font-size:13.5vw}.hui27 .cover .sub span{display:block}.hui27 .cover .sub .dot{display:none}}
+.hui27 .cover .sub{font:500 clamp(13px,1.4vw,16px)/1.5 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#dfe7dd;margin:0}
+.hui27 .cover .sub span{white-space:nowrap}
+.hui27 .scroll-cue{display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;text-decoration:none!important;position:absolute;left:0;right:0;bottom:clamp(18px,4vh,40px);width:max-content;margin-inline:auto;z-index:2}
+.hui27 .scroll-cue span{font-size:11px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;opacity:.85;padding-left:.26em}
+.hui27 .scroll-cue svg{display:block;opacity:.85;animation:hui-cue 2.4s cubic-bezier(.22,1,.36,1) infinite}
+@keyframes hui-cue{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@keyframes hui-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hui27 .mark,.hui27 .cover h1,.hui27 .cover .sub,.hui27 .scroll-cue{animation:hui-rise 1s cubic-bezier(.22,1,.36,1) both}
+.hui27 .mark{animation-delay:.15s}.hui27 .cover h1{animation-delay:.4s}.hui27 .cover .sub{animation-delay:.7s}.hui27 .scroll-cue{animation-delay:1s}
+@media (max-width:640px){.hui27 .cover{min-height:88svh}}
+@media (prefers-reduced-motion:reduce){.hui27 .mark,.hui27 .cover h1,.hui27 .cover .sub,.hui27 .scroll-cue,.hui27 .scroll-cue svg{animation:none}}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* title */
-.hui27 .title{text-align:center;padding:clamp(36px,5vw,56px) 0 clamp(36px,5vw,60px)}
-.hui27 h1{font:500 clamp(36px,5.6vw,60px)/1.08 var(--serif);letter-spacing:-.015em;color:#2f2f2f;text-wrap:balance}
-.hui27 .core{margin:16px auto 0;max-width:36ch;font:600 clamp(18px,2vw,21px)/1.4 var(--sans);color:#2f2f2f;text-wrap:balance}
+/* core question */
+.hui27 .title{text-align:center;padding:clamp(48px,7vw,88px) 0 clamp(36px,5vw,60px)}
+.hui27 .core{margin:0 auto;max-width:30ch;font:400 clamp(24px,3vw,34px)/1.3 var(--serif);color:#2f2f2f;text-wrap:balance}
 
 /* two-column body */
 .hui27 .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(32px,5vw,64px);align-items:start;padding-bottom:clamp(48px,6vw,80px)}
@@ -88,13 +104,21 @@
 </style>
 
 <div class="hui27">
-  <header class="hero" style="--hero:url('img/hui-hero.jpg')">
-    <img class="logo" src="img/biome-logo-white.png" alt="Biome Trust" width="555" height="196">
+  <header class="cover" id="cover">
+    <div class="cover-bg" style="--hero:url('img/hui-hero.jpg')"></div>
+    <div class="cover-inner">
+      <img class="mark" src="img/biome-logo-white.png" alt="Biome Trust" width="555" height="196">
+      <h1><em>Growing a</em><br>Regenerative Future</h1>
+      <p class="sub"><span>23–26 February 2027</span><span class="dot" aria-hidden="true"> · </span><span>Mangaroa Farms, Upper Hutt</span></p>
+    </div>
+    <a class="scroll-cue" href="#invitation" aria-label="Scroll to the invitation">
+      <span>Scroll</span>
+      <svg width="22" height="26" viewBox="0 0 22 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3v18M4 14l7 7 7-7"/></svg>
+    </a>
   </header>
 
   <div class="wrap">
-    <section class="title">
-      <h1>Growing a Regenerative Future</h1>
+    <section class="title" id="invitation">
       <p class="core">How might we strengthen the relationships, knowledge and resources needed for life to thrive across generations?</p>
     </section>
 
@@ -168,4 +192,7 @@
   </section>
 </div>
 
+<script>
+addEventListener('load',()=>setTimeout(()=>{for(const el of document.querySelectorAll('.hui27 .mark,.hui27 .cover h1,.hui27 .cover .sub,.hui27 .scroll-cue')){if(parseFloat(getComputedStyle(el).opacity)<.9){el.style.animation='none';el.style.opacity='1';el.style.transform='none'}}},3000));
+</script>
 </body></html>
