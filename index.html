@@ -49,16 +49,30 @@
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-/* core question */
-.hui27 .title{text-align:center;padding:clamp(48px,7vw,88px) 0 clamp(36px,5vw,60px)}
-.hui27 .core{margin:0 auto;max-width:30ch;font:400 clamp(24px,3vw,34px)/1.3 var(--serif);color:#2f2f2f;text-wrap:balance}
+.hui27 .cover .lead{margin:0 auto 26px;max-width:34ch;font:500 clamp(17px,1.9vw,22px)/1.45 var(--sans);color:#eef2ec;text-wrap:balance}
+
+/* invitation band - same anatomy as the Kia ora letter on impact.biometrust.earth */
+.hui27 .band{position:relative;overflow:hidden;padding:clamp(64px,11vh,132px) 0 clamp(150px,22vh,280px)}
+.hui27 .band>.wrap{position:relative;z-index:1}
+.hui27 .deco{position:absolute;z-index:0;pointer-events:none;user-select:none}
+.hui27 .deco img{display:block;width:100%;height:auto}
+.hui27 .deco-ponga{right:0;bottom:-4%;width:clamp(414px,50.6vw,759px);opacity:.62;
+  -webkit-mask-image:linear-gradient(90deg,transparent 6%,rgba(0,0,0,.35) 38%,#000 72%);mask-image:linear-gradient(90deg,transparent 6%,rgba(0,0,0,.35) 38%,#000 72%)}
+.hui27 h2.kia{font:400 clamp(30px,4.6vw,52px)/1.1 var(--serif);color:#1a1a1a;font-style:normal;letter-spacing:-.01em;margin:0 0 30px}
+.hui27 .letter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,4vw,64px)}
+.hui27 .letter p{max-width:54ch;color:#1a1a1a}
+.hui27 .letter p+p{margin-top:20px}
+.hui27 .letter .lede{font:500 clamp(18px,1.9vw,21px)/1.6 var(--sans);color:#444}
+.hui27 .letter .q{font:italic 400 clamp(21px,2.2vw,24px)/1.35 var(--serif);color:var(--green)}
+.hui27 .scroll-cue--inline{position:relative;left:auto;right:auto;bottom:auto;margin:clamp(48px,7vh,88px) auto 0;color:#4a6b47;animation:none}
+.hui27 .scroll-cue--inline span{opacity:.75}
+@media (max-width:900px){.hui27 .deco-ponga{display:none}.hui27 .band{padding-bottom:clamp(56px,9vh,96px)}}
+@media (max-width:760px){.hui27 .letter{grid-template-columns:1fr;row-gap:0}.hui27 .letter>div+div{margin-top:20px}}
+.hui27 #programme{padding-top:clamp(48px,6vw,80px)}
 
 /* two-column body */
 .hui27 .body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:clamp(32px,5vw,64px);align-items:start;padding-bottom:clamp(48px,6vw,80px)}
 .hui27 .main{display:flex;flex-direction:column;gap:clamp(32px,4vw,48px)}
-.hui27 .invite h2{margin-bottom:16px}
-.hui27 .invite p+p{margin-top:16px}
-.hui27 .invite .q{font:italic 400 clamp(21px,2.2vw,24px)/1.35 var(--serif);color:var(--green)}
 
 /* inquiries card */
 .hui27 .inquiries{padding:clamp(22px,3vw,32px) clamp(20px,3vw,32px) 8px}
@@ -109,6 +123,7 @@ html{scroll-behavior:smooth}
     <div class="cover-inner">
       <img class="mark" src="img/biome-logo-white.png" alt="Biome Trust" width="555" height="196">
       <h1><em>Growing a</em><br>Regenerative Future</h1>
+      <p class="lead">How might we strengthen the relationships, knowledge and resources needed for life to thrive across generations?</p>
       <p class="sub"><span>23–26 February 2027</span><span class="dot" aria-hidden="true"> · </span><span>Mangaroa Farms, Upper Hutt</span></p>
     </div>
     <a class="scroll-cue" href="#invitation" aria-label="Scroll to the invitation">
@@ -117,23 +132,32 @@ html{scroll-behavior:smooth}
     </a>
   </header>
 
-  <div class="wrap">
-    <section class="title" id="invitation">
-      <p class="core">How might we strengthen the relationships, knowledge and resources needed for life to thrive across generations?</p>
-    </section>
-
-    <div class="body">
-      <div class="main">
-        <section class="invite">
-          <h2>An Invitation To Gather</h2>
-          <p>Across Aotearoa and beyond, people and organisations in the Biome ecosystem are restoring landscapes, reimagining education, developing regenerative finance, measuring ecological change and strengthening communities.</p>
+  <section class="band" id="invitation">
+    <div class="deco deco-ponga" aria-hidden="true"><img src="img/botanical-ponga.webp" alt=""></div>
+    <div class="wrap">
+      <h2 class="kia">An invitation to gather,</h2>
+      <div class="letter">
+        <div>
+          <p class="lede">Across Aotearoa and beyond, people and organisations in the Biome ecosystem are restoring landscapes, reimagining education, developing regenerative finance, measuring ecological change and strengthening communities.</p>
           <p>Each brings unique knowledge, relationships and gifts. Yet the potential of our work reaches far beyond what any one organisation can do alone.</p>
           <p class="q">What becomes possible when we bring our gifts into relationship?</p>
+        </div>
+        <div>
           <p>This February, <a href="https://biometrust.earth">Biome Trust</a> invites our grantees, collaborators and partners to gather at <a href="https://mangaroa.org">Mangaroa Farms</a> for four days of connection, shared learning and collective inquiry.</p>
           <p>Our intention is <strong>to deepen the weave across the Biome ecosystem</strong>, strengthening relationships, learning from one another, and discovering opportunities for reciprocal support and collaboration.</p>
           <p>This isn't a conventional conference. There's no expectation to pitch, perform or arrive with answers. Instead, we'll create space for generous listening, honest reflection, time on the whenua, and conversations that might not otherwise happen.</p>
-        </section>
+        </div>
+      </div>
+      <a class="scroll-cue scroll-cue--inline" href="#programme" aria-label="Scroll to the programme">
+        <span>Scroll</span>
+        <svg width="22" height="26" viewBox="0 0 22 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3v18M4 14l7 7 7-7"/></svg>
+      </a>
+    </div>
+  </section>
 
+  <div class="wrap" id="programme">
+    <div class="body">
+      <div class="main">
         <section class="card inquiries">
           <h2>Four Interconnected Inquiries</h2>
           <div class="row">
