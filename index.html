@@ -1120,7 +1120,7 @@ html{scroll-behavior:smooth}
 body{background:#1c1c1c}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-.hui27 .cover .lead{margin:0 auto 26px;max-width:640px;font:500 clamp(17px,1.9vw,22px)/1.45 var(--sans);color:#eef2ec;text-wrap:balance}
+.hui27 .cover .lead{margin:0 auto 28px;max-width:780px;font:500 clamp(19px,2.3vw,27px)/1.4 var(--sans);color:#eef2ec;text-wrap:balance}
 
 /* invitation band - same anatomy as the Kia ora letter on impact.biometrust.earth */
 .hui27 .band{position:relative;overflow:hidden;padding:clamp(64px,11vh,132px) 0 clamp(56px,9vh,96px)}
@@ -1137,11 +1137,12 @@ body{background:#1c1c1c}
 
 /* four inquiries - one row each, fading in on scroll */
 .hui27 .inq{padding:clamp(56px,9vh,110px) 0}
-.hui27 .inq h2.kia{margin-bottom:clamp(20px,3vw,36px)}
-.hui27 .irow{display:grid;grid-template-columns:120px minmax(0,300px) minmax(0,1fr);gap:clamp(16px,3vw,48px);align-items:baseline;padding:clamp(22px,3vw,32px) 0;border-top:1px solid var(--rule)}
+.hui27 .inq h2.kia{margin-bottom:clamp(24px,3.5vw,44px);text-align:center}
+.hui27 .irow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,64px);align-items:start;padding:clamp(22px,3vw,32px) 0;border-top:1px solid var(--rule)}
 .hui27 .irow:last-child{border-bottom:1px solid var(--rule)}
+.hui27 .irow .label{margin-bottom:8px}
 .hui27 .irow h3{font:400 clamp(24px,2.6vw,32px)/1.15 var(--serif);color:var(--green);letter-spacing:-.01em}
-.hui27 .irow p.desc{font-size:17px;line-height:1.65;max-width:60ch}
+.hui27 .irow p.desc{font-size:17px;line-height:1.65;max-width:64ch;padding-top:4px}
 .hui27 .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
 .hui27 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.hui27 .reveal{opacity:1;transform:none;transition:none}}
@@ -1151,13 +1152,23 @@ body{background:#1c1c1c}
 .hui27 .hband{padding:clamp(56px,9vh,110px) 0}
 .hui27 .hband.pale{background:var(--pale)}
 .hui27 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(28px,6vw,96px);align-items:start}
-.hui27 .split h2.kia{margin:0}
+.hui27 .split h2.kia{margin:0 0 22px}
 .hui27 .split .label{margin-bottom:14px}
 .hui27 .split p+p{margin-top:18px}
 .hui27 .split .words p{max-width:58ch;color:#1a1a1a}
 .hui27 .split .words .lede{font:500 clamp(18px,1.9vw,21px)/1.6 var(--sans);color:#444}
-.hui27 .mlogo{width:150px;height:auto;display:block;margin-bottom:26px}
+.hui27 .mlogo{width:225px;height:auto;display:block;margin-bottom:26px}
 @media (max-width:760px){.hui27 .split{grid-template-columns:minmax(0,1fr)}}
+
+/* a living hui: words left, full-bleed photo right */
+.hui27 .living{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--pale)}
+.hui27 .living-text{padding:clamp(56px,9vh,110px) clamp(28px,5vw,80px) clamp(56px,9vh,110px) max(max(5vw,20px),calc((100vw - 1120px)/2 + max(5vw,20px)))}
+.hui27 .living-text h2.kia{margin:0 0 22px}
+.hui27 .living-text p{max-width:54ch;color:#1a1a1a}
+.hui27 .living-text p+p{margin-top:18px}
+.hui27 .living-text .lede{font:500 clamp(18px,1.9vw,21px)/1.6 var(--sans);color:#444}
+.hui27 .living-img{min-height:420px;background:#1b3a2d var(--img) center 40%/cover no-repeat}
+@media (max-width:760px){.hui27 .living{grid-template-columns:minmax(0,1fr)}.hui27 .living-text{padding:56px max(5vw,20px)}.hui27 .living-img{min-height:300px}}
 
 /* RSVP banner */
 .hui27 .rsvp-band{background:var(--green);color:#fff;text-align:center;padding:clamp(64px,10vh,120px) 0}
@@ -1167,6 +1178,8 @@ body{background:#1c1c1c}
 .hui27 .rsvp-band p{color:#dfe7dd;max-width:46ch;margin:0 auto}
 .hui27 .btn{display:inline-flex;align-items:center;gap:10px;margin-top:30px;padding:17px 34px;border-radius:999px;background:#fff;color:var(--green)!important;font:600 16px/1 var(--sans);text-decoration:none!important;transition:background .2s ease,transform .2s ease}
 .hui27 .btn:hover{background:#EAF2EC;transform:translateY(-1px)}
+.hui27 .rsvp-band p.one{max-width:none}
+@media (min-width:640px){.hui27 .rsvp-band p.one{white-space:nowrap}}
 .hui27 .rsvp-band p.email{margin-top:22px;font-size:14px;color:#b9c8b6}
 .hui27 .rsvp-band .email a{color:#fff}
 
@@ -1233,47 +1246,40 @@ body{background:#1c1c1c}
       <h2 class="kia reveal">Four Interconnected Inquiries</h2>
       <div class="irows">
         <div class="irow reveal">
-          <p class="label">Tue 23 Feb</p>
-          <h3>Land Regeneration</h3>
+          <div><p class="label">Tue 23 Feb</p><h3>Land Regeneration</h3></div>
           <p class="desc">Land stewards, ecological practitioners and community leaders share what it takes to restore soil, water, biodiversity and food systems. We'll explore practical approaches to regeneration, intergenerational stewardship and collaboration across landscapes.</p>
         </div>
         <div class="irow reveal">
-          <p class="label">Wed 24 Feb</p>
-          <h3>Frontier Ecology</h3>
+          <div><p class="label">Wed 24 Feb</p><h3>Frontier Ecology</h3></div>
           <p class="desc">How satellites, AI and measurement tools can support life systems. We'll share emerging tools, methods and practical experience, and ask how measurement can better serve the living world.</p>
         </div>
         <div class="irow reveal">
-          <p class="label">Thu 25 Feb</p>
-          <h3>Regenerative Finance</h3>
+          <div><p class="label">Thu 25 Feb</p><h3>Regenerative Finance</h3></div>
           <p class="desc">How philanthropy, investment and new financial tools can resource long-term regeneration. Featuring <a href="https://maearth.com">Ma Earth</a>'s upcoming Aotearoa campaign, with time for funders, practitioners and partners to explore how capital, knowledge and relationships can back regenerative projects.</p>
         </div>
         <div class="irow reveal">
-          <p class="label">Fri 26 Feb</p>
-          <h3>Regenerating Ourselves</h3>
+          <div><p class="label">Fri 26 Feb</p><h3>Regenerating Ourselves</h3></div>
           <p class="desc">Cultivating the capacities, relationships and ways of being that help people of every age learn, evolve and thrive across generations. Educators, rangatahi, cultural practitioners and community leaders come together to ask how we keep growing in a fast-changing world.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="hband pale" id="living-hui">
-    <div class="wrap split reveal">
-      <div><h2 class="kia">A Living Hui</h2></div>
-      <div class="words">
-        <p class="lede">Each day offers its own inquiry. The deeper purpose lies in the connections between them.</p>
-        <p>Days combine facilitated conversations, listening walks, ecosystem mapping and time on the land, with farm-fresh kai, optional morning yoga, shared meals, waiata and evenings around the fire.</p>
-        <p>The aim is stronger relationships, a deeper understanding of one another's work, and new possibilities for sharing knowledge, resources and opportunities.</p>
-      </div>
+  <section class="living pale" id="living-hui">
+    <div class="living-text reveal">
+      <h2 class="kia">A Living Hui</h2>
+      <p class="lede">Each day offers its own inquiry. The deeper purpose lies in the connections between them.</p>
+      <p>Days combine facilitated conversations, listening walks, ecosystem mapping and time on the land, with farm-fresh kai, optional morning yoga, shared meals, waiata and evenings around the fire.</p>
+      <p>The aim is stronger relationships, a deeper understanding of one another's work, and new possibilities for sharing knowledge, resources and opportunities.</p>
     </div>
+    <div class="living-img" role="img" aria-label="Life on the land at Mangaroa Farms" style="--img:url('img/hui-hero.jpg')"></div>
   </section>
 
   <section class="hband" id="mangaroa">
     <div class="wrap split reveal">
-      <div>
-        <a href="https://mangaroa.org" aria-label="Mangaroa Farms"><img class="mlogo" src="img/mangaroa-logo.png" alt="Mangaroa Farms" width="424" height="200"></a>
-        <h2 class="kia">Hosted at Mangaroa Farms</h2>
-      </div>
+      <div><a href="https://mangaroa.org" aria-label="Mangaroa Farms"><img class="mlogo" src="img/mangaroa-logo.png" alt="Mangaroa Farms" width="424" height="200"></a></div>
       <div class="words">
+        <h2 class="kia">Hosted at Mangaroa Farms</h2>
         <p class="lede"><a href="https://mangaroa.org">Mangaroa Farms</a> is a working regenerative landscape in the Mangaroa Valley, near Wellington, bringing together ecological restoration, food production, education and community.</p>
         <p>The whenua will be both our gathering place and a living part of our shared learning.</p>
       </div>
@@ -1284,7 +1290,7 @@ body{background:#1c1c1c}
     <div class="wrap reveal">
       <p class="label">RSVP by 20 January 2027</p>
       <h2>Join us <em>on the whenua</em></h2>
-      <p>Pick your days and request a bed or travel support in the form.</p>
+      <p class="one">Pick your days and request a bed or travel support in the form.</p>
       <a class="btn" href="https://forms.gle/xUamDdzJriXFbtjb9">RSVP for the hui <span aria-hidden="true">→</span></a>
       <p class="email">Questions? <a href="mailto:events@biometrust.earth">events@biometrust.earth</a></p>
     </div>
