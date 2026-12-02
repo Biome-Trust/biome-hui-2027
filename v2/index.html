@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en-NZ"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Biome Hui 2027 | Growing a Regenerative Future</title><meta name="description" content="Biome Trust Hui 2027, 23 to 26 February at Mangaroa Farms, Aotearoa New Zealand."><meta name="robots" content="noindex"><link rel="icon" href="../favicon.ico"><style>html,body{margin:0}:root{color-scheme:light}
+/* footer - copied from impact.biometrust.earth */
+.nl-btn {
+  flex: 0 0 auto; padding: 17px 34px; border-radius: 999px; border: 0;
+  background: #fff; color: #1e3a1f; font: inherit; font-size: 15px; font-weight: 600;
+  text-decoration: none; display: inline-flex; align-items: center; cursor: pointer;
+}
+.nl-btn:hover { background: #faf7f2; }
+.nl-status { color: #e4ece2; font-size: 14.5px; min-height: 1.4em; margin: 18px auto 0; max-width: 46ch; }
+.nl-status.is-error { color: #f0c9b4; }
+.nl-form button[disabled] { opacity: .6; cursor: default; }
+/* ---- footer, after the email template ---- */
+footer { background: #1c1c1c; color: #b4b4b4; padding: clamp(52px, 8vh, 84px) max(5vw,20px); }
+/* laid out like Ma Earth's: the mark and the social buttons on the left, the
+   links in a column on the right, a hairline above the address line */
+footer .wrap { display: block; text-align: left; }
+.foot-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(32px, 6vw, 90px); align-items: start; }
+.foot-logo { width: clamp(150px, 17vw, 200px); height: auto; margin: 0 0 30px; display: block; }
+.foot-cols { display: flex; gap: clamp(36px, 6vw, 86px); }
+.foot-col { display: flex; flex-direction: column; gap: 12px; }
+.foot-col h3 { font-family: Inter,"Helvetica Neue",Helvetica,Arial,sans-serif; font-size: 14.5px; font-weight: 700; color: #fff; margin: 0 0 4px; }
+.foot-col a { font-size: 14.5px; color: #b4b4b4; text-decoration: none; transition: color 200ms cubic-bezier(.22,1,.36,1); }
+.foot-col a:hover { color: #BEBE8A; }
+/* the signup repeats the band's form on the dark ground. Scoped under `footer`
+   so it outranks the .nl-form and .nl-status rules further down the sheet
+   rather than depending on source order. */
+.foot-signup { margin: 0 0 30px; max-width: 420px; }
+.foot-signup-h { font-size: 15px; font-weight: 600; color: #fff; margin: 0 0 14px; }
+footer .nl-form { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-start; max-width: 420px; margin: 0; }
+footer .nl-form input {
+  flex: 1 1 210px; min-width: 0; padding: 13px 16px; border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .04);
+  color: #fff; font: inherit; font-size: 14.5px;
+}
+footer .nl-form input::placeholder { color: rgba(255, 255, 255, .45); }
+footer .nl-form input:focus { outline: 2px solid #BEBE8A; outline-offset: 1px; border-color: transparent; }
+footer .nl-btn { padding: 13px 24px; border-radius: 4px; font-size: 14.5px; }
+footer .nl-status { color: #b4b4b4; font-size: 13.5px; margin: 12px 0 0; max-width: 420px; min-height: 0; }
+footer .nl-status.is-error { color: #f0c9b4; }
+@media (max-width: 560px) {
+  footer .nl-form { flex-direction: column; }
+  footer .nl-form input { flex: 0 0 auto; width: 100%; }
+  footer .nl-btn { justify-content: center; text-align: center; }
+}
+
+.foot-bottom {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px;
+  margin-top: clamp(38px, 6vh, 62px); padding-top: clamp(22px, 3vh, 30px);
+  border-top: 1px solid rgba(255, 255, 255, .12);
+}
+@media (max-width: 640px) {
+  .foot-top { grid-template-columns: 1fr; row-gap: 56px; }
+  .foot-bottom { flex-direction: column; }
+}
+.foot-nav { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.foot-nav a {
+  color: #fff; text-decoration: underline; text-underline-offset: 4px;
+  font-size: 13px; letter-spacing: .14em; text-transform: uppercase;
+}
+.foot-nav a:hover { color: #BEBE8A; }
+.foot-nav span { color: rgba(255,255,255,.35); }
+.foot-social { display: flex; gap: 12px; }
+.foot-social a {
+  width: 38px; height: 38px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(255, 255, 255, .07); color: #d0d0d0;
+  transition: background 200ms cubic-bezier(.22,1,.36,1), color 200ms cubic-bezier(.22,1,.36,1);
+}
+.foot-social a:hover { background: rgba(255, 255, 255, .15); color: #fff; }
+.foot-left { display: flex; flex-direction: column; gap: 6px; }
+.foot-copy { font-size: 13px; color: #a8a8a8; margin: 0; }
+.foot-addr { font-size: 13px; color: #a8a8a8; margin: 0; }
+.foot-meta { font-size: 12.5px; color: #8a8a8a; margin: 0; }
+footer{font-family:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;padding-left:0!important;padding-right:0!important}
+footer *{box-sizing:border-box}
+footer .wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,20px)}
+footer p{line-height:1.5}
+footer a{text-decoration:none}
+</style></head><body>
+<!-- BIOME HUI 2027 - page body, v3 layout (details strip). Scoped under .hui27. Fuller copy than the A4 PDF. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+/* Same fonts as impact.biometrust.earth: Tiempos Headline (../fonts/, copied from the impact repo) + Inter */
+@font-face{font-family:"Tiempos Headline";src:url("../fonts/tiempos-headline-roman.woff2") format("woff2");font-weight:300 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Tiempos Headline";src:url("../fonts/tiempos-headline-italic.woff2") format("woff2");font-weight:300 900;font-style:italic;font-display:swap}
+/* VOICE: calm, grounded invitation from a land-based trust
+   IDEA: the v3 A4 invitation as a web page, with room for the fuller programme copy
+   PICTURE: winter tree planting at Mangaroa, logo centred
+   COLOUR and TYPE: Biome green, tan labels, light grey cards with dark grey outlines; Tiempos Headline + Inter
+   LAYOUT: centred title; invitation + inquiries card left; Mangaroa, living hui and RSVP card right; key details strip at the foot */
+.hui27{--green:#244B3A;--pale:#EAF2EC;--card:#F5F7F5;--band:#F3F5F3;--sage:#BEBE8A;--tan:#9E7F61;--ink:#333;--rule:#D8E2DA;--line:#3F3F3F;--paper:#fff;
+  --serif:"Tiempos Headline","Newsreader",Georgia,"Times New Roman",serif;--sans:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  color:var(--ink);background:var(--paper);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+.hui27 *{box-sizing:border-box;min-width:0}
+.hui27 p,.hui27 h1,.hui27 h2,.hui27 h3,.hui27 dl,.hui27 dd{margin:0}
+.hui27 a{color:var(--green);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.hui27 a:hover{text-decoration-thickness:2px}
+.hui27 a:focus-visible,.hui27 .btn:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
+.hui27 .wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,20px)}
+.hui27 .label{font:600 13px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--tan)}
+.hui27 .card{background:var(--card);border:1px solid var(--line);border-radius:10px}
+.hui27 h2{font:italic 400 clamp(26px,3vw,34px)/1.15 var(--serif);color:var(--tan);letter-spacing:-.01em}
+
+/* cover - same anatomy as impact.biometrust.earth */
+.hui27 .cover{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:max(5vw,20px);color:#fff;overflow:hidden}
+.hui27 .cover-bg{position:absolute;inset:0;background:#1b3a2d var(--hero) center 62%/cover no-repeat}
+.hui27 .cover-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,28,16,.42) 0%,rgba(15,28,16,.52) 46%,rgba(15,28,16,.62) 100%)}
+.hui27 .cover-inner{position:relative;max-width:1120px;margin:0 auto;width:100%;text-align:center}
+.hui27 .mark{width:clamp(169px,15vw,193px);height:auto;display:block;margin:0 auto 52px}
+.hui27 .cover h1{font:400 clamp(41px,8.1vw,97px)/.98 var(--serif);letter-spacing:-.01em;color:#fff;margin:0 0 24px;text-wrap:balance}
+.hui27 .cover h1 em{font-style:italic}
+@media (max-width:560px){.hui27 .cover h1{font-size:12.15vw}.hui27 .cover .sub span{display:block}.hui27 .cover .sub .dot{display:none}}
+.hui27 .cover .sub{font:500 clamp(13px,1.4vw,16px)/1.5 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#dfe7dd;margin:0}
+.hui27 .cover .sub span{white-space:nowrap}
+.hui27 .cover .sub{line-height:1.9}
+.hui27 .scroll-cue{display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;text-decoration:none!important;position:absolute;left:0;right:0;bottom:clamp(18px,4vh,40px);width:max-content;margin-inline:auto;z-index:2}
+.hui27 .scroll-cue span{font-size:11px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;opacity:.85;padding-left:.26em}
+.hui27 .scroll-cue svg{display:block;opacity:.85;animation:hui-cue 2.4s cubic-bezier(.22,1,.36,1) infinite}
+@keyframes hui-cue{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+@keyframes hui-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hui27 .mark,.hui27 .cover h1,.hui27 .cover .sub,.hui27 .scroll-cue{animation:hui-rise 1s cubic-bezier(.22,1,.36,1) both}
+.hui27 .mark{animation-delay:.15s}.hui27 .cover h1{animation-delay:.4s}.hui27 .cover .sub{animation-delay:.7s}.hui27 .scroll-cue{animation-delay:1s}
+@media (max-width:640px){.hui27 .cover{min-height:88svh}}
+@media (prefers-reduced-motion:reduce){.hui27 .mark,.hui27 .cover h1,.hui27 .cover .sub,.hui27 .scroll-cue,.hui27 .scroll-cue svg{animation:none}}
+html{scroll-behavior:smooth}
+body{background:#1c1c1c}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.hui27 .cover .lead{margin:0 auto 28px;max-width:780px;font:500 clamp(17px,2.07vw,24.3px)/1.4 var(--sans);color:#eef2ec;text-wrap:balance}
+
+/* invitation band - same anatomy as the Kia ora letter on impact.biometrust.earth */
+.hui27 .band{position:relative;overflow:hidden;padding:clamp(64px,11vh,132px) 0 clamp(45px,7.2vh,77px)}
+.hui27 .band>.wrap{position:relative;z-index:1}
+.hui27 h2.kia{font:400 clamp(30px,4.6vw,52px)/1.1 var(--serif);color:#1a1a1a;font-style:normal;letter-spacing:-.01em;margin:0 0 30px}
+.hui27 .letter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,4vw,64px)}
+.hui27 .letter p{max-width:54ch;color:#1a1a1a}
+.hui27 .letter p+p{margin-top:20px}
+.hui27 .letter .lede{font:500 clamp(18px,1.9vw,21px)/1.6 var(--sans);color:#444}
+.hui27 .letter .q{font:italic 400 clamp(21px,2.2vw,24px)/1.35 var(--serif);color:var(--green)}
+.hui27 .scroll-cue--inline{position:relative;left:auto;right:auto;bottom:auto;margin:clamp(48px,7vh,88px) auto 0;color:#4a6b47;animation:none}
+.hui27 .scroll-cue--inline span{opacity:.75}
+@media (max-width:760px){.hui27 .letter{grid-template-columns:1fr;row-gap:0}.hui27 .letter>div+div{margin-top:20px}}
+
+/* four inquiries - one row each, fading in on scroll */
+.hui27 .inq{padding:clamp(45px,7.2vh,88px) 0 clamp(96px,15vh,180px)}
+.hui27 .inq h2.kia{margin-bottom:clamp(24px,3.5vw,44px);text-align:center}
+.hui27 .irow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,64px);align-items:start;padding:clamp(22px,3vw,32px) 0;border-top:1px solid var(--rule)}
+.hui27 .irow .label{margin-bottom:8px}
+.hui27 .irow h3{font:400 clamp(24px,2.6vw,32px)/1.15 var(--serif);color:var(--green);letter-spacing:-.01em}
+.hui27 .irow p.desc{font-size:17px;line-height:1.65;max-width:64ch;padding-top:4px}
+.hui27 .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.hui27 .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.hui27 .reveal{opacity:1;transform:none;transition:none}}
+@media (max-width:760px){.hui27 .irow{grid-template-columns:minmax(0,1fr);gap:6px}.hui27 .irow p.desc{margin-top:6px}}
+
+/* inquiries box - as on the A4 invitation */
+.hui27 .inq-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(28px,4vw,52px) clamp(22px,4vw,56px) clamp(10px,1.5vw,18px)}
+.hui27 .inq-card .irow:first-child{border-top-color:var(--rule)}
+.hui27 .inq-card .irow+.irow{border-top:1px solid var(--rule)}
+
+.hui27 .inq-card h2.kia{margin-bottom:14px}
+.hui27 .inq-sub{text-align:center;max-width:560px;margin:0 auto clamp(26px,3.5vw,40px);font:500 clamp(16px,1.61vw,19px)/1.5 var(--sans);color:#444;text-wrap:balance}
+
+/* horizontal sections: heading left, words right */
+.hui27 .hband{padding:clamp(56px,9vh,110px) 0}
+.hui27 .hband.pale{background:var(--pale)}
+.hui27 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(28px,6vw,96px);align-items:start}
+.hui27 .split h2.kia{margin:0 0 22px}
+.hui27 .split .label{margin-bottom:14px}
+.hui27 .split p+p{margin-top:18px}
+.hui27 .split .words p{max-width:58ch;color:#1a1a1a}
+.hui27 .split .words .lede{font:500 clamp(18px,1.9vw,21px)/1.6 var(--sans);color:#444}
+.hui27 .mlogo{width:225px;height:auto;display:block;margin-bottom:26px}
+@media (max-width:760px){.hui27 .split{grid-template-columns:minmax(0,1fr)}}
+
+/* a living hui: words left, full-bleed photo right */
+.hui27 .living{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--card)}
+.hui27 .living-text{padding:clamp(56px,9vh,110px) max(max(5vw,20px),calc((100vw - 1120px)/2 + max(5vw,20px) - 4.3vw)) clamp(56px,9vh,110px) clamp(28px,5vw,80px)}
+@media (min-width:761px){.hui27 .living-img{order:-1}}
+.hui27 .living-text h2.kia{margin:0 0 22px}
+.hui27 .living-text p{max-width:62ch;color:#1a1a1a}
+.hui27 .living-text p+p{margin-top:18px}
+.hui27 .living-text .lede{font:500 clamp(18px,1.9vw,21px)/1.6 var(--sans);color:#444}
+.hui27 .living-img{min-height:420px;background:#1b3a2d var(--img) center 40%/cover no-repeat}
+@media (max-width:760px){.hui27 .living{grid-template-columns:minmax(0,1fr)}.hui27 .living-text{padding:56px max(5vw,20px)}.hui27 .living-img{min-height:300px}}
+
+/* hosted at Mangaroa: same columns as A Living Hui, text block 15% wider */
+.hui27 .mg{background:#fff}
+.hui27 .mg{align-items:center}
+.hui27 .mg-logo{display:flex;align-items:center;justify-content:center;align-self:stretch;padding:clamp(40px,6vh,80px) 20px}
+.hui27 .mg-logo a{display:block}
+.hui27 .mg .mlogo{margin:0 auto}
+.hui27 .mg .living-text{padding-top:clamp(72px,11vh,130px);padding-bottom:clamp(72px,11vh,130px)}
+.hui27 .mg .living-text>:last-child{margin-bottom:0}
+.hui27 .mg .living-text{padding-right:max(max(5vw,20px),calc((100vw - 1120px)/2 + max(5vw,20px) - 9.1vw))}
+.hui27 .mg .living-text p{max-width:none}
+@media (min-width:761px){.hui27 .mg h2.kia{white-space:nowrap;font-size:min(52px,3.6vw)}}
+@media (max-width:760px){.hui27 .mg-logo{justify-content:flex-start;padding:56px max(5vw,20px) 0}.hui27 .mg .mlogo{margin:0}.hui27 .mg .living-text{padding-top:28px;padding-bottom:56px}}
+
+/* full-bleed valley photo, same height as the RSVP banner */
+.hui27 .valley{height:var(--rsvp-h,520px);background:#244B3A url('../img/mangaroa-valley.webp') center 38%/cover no-repeat}
+@media (max-width:760px){.hui27 .valley{height:300px}}
+
+/* RSVP banner */
+.hui27 .rsvp-band{background:var(--green);color:#fff;text-align:center;padding:clamp(64px,10vh,120px) 0}
+.hui27 .rsvp-band .label{color:var(--sage)}
+.hui27 .rsvp-band h2{font:400 clamp(34px,5vw,56px)/1.1 var(--serif);color:#fff;letter-spacing:-.01em;margin:14px 0 16px}
+.hui27 .rsvp-band h2 em{font-style:italic}
+.hui27 .rsvp-band p{color:#dfe7dd;max-width:46ch;margin:0 auto}
+.hui27 .btn{display:inline-flex;align-items:center;gap:10px;margin-top:30px;padding:17px 34px;border-radius:999px;background:#fff;color:var(--green)!important;font:600 16px/1 var(--sans);text-decoration:none!important;transition:background .2s ease,transform .2s ease}
+.hui27 .btn:hover{background:#EAF2EC;transform:translateY(-1px)}
+.hui27 .rsvp-band p.one{max-width:none}
+@media (min-width:640px){.hui27 .rsvp-band p.one{white-space:nowrap}}
+.hui27 .rsvp-band p.email{margin-top:22px;font-size:14px;color:#b9c8b6}
+.hui27 .rsvp-band .email a{color:#fff}
+
+/* key details strip */
+.hui27 .strip{background:var(--band);padding:clamp(28px,4vw,44px) 0}
+.hui27 .strip dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px clamp(20px,4vw,48px)}
+.hui27 .strip dt{margin-bottom:6px}
+.hui27 .strip dd{font-size:16px;line-height:1.5}
+.hui27 .strip .sub{display:block;font-size:13px;color:#666;margin-top:3px}
+.hui27 .pin{display:inline-flex;gap:7px;align-items:flex-start}
+.hui27 .pin svg{flex:none;margin-top:5px}
+
+@media (max-width:860px){
+  .hui27{font-size:16px}
+  .hui27 .body{grid-template-columns:minmax(0,1fr)}
+  .hui27 .side{max-width:560px}
+  .hui27 .strip dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .hui27 .row{grid-template-columns:minmax(0,1fr);gap:8px}
+}
+@media (prefers-reduced-motion:reduce){.hui27 .btn{transition:none}.hui27 .btn:hover{transform:none}}
+
+/* v2: RSVP form on the page, posting straight into the Google Form */
+.hui27 .form-wrap{max-width:920px;margin:clamp(32px,5vw,52px) auto 0;padding:0 max(5vw,20px)}
+.hui27 .rsvp-form,.hui27 .rsvp-done{background:#fff;color:var(--ink);text-align:left;border-radius:14px;padding:clamp(24px,4vw,48px);box-shadow:0 18px 50px rgba(0,0,0,.18)}
+.hui27 .rsvp-form{display:flex;flex-direction:column;gap:clamp(22px,3vw,30px)}
+.hui27 .rsvp-band .rsvp-form p,.hui27 .rsvp-band .rsvp-done p{color:var(--ink);max-width:none;margin:0}
+.hui27 .f{display:flex;flex-direction:column;gap:9px;border:0;margin:0;padding:0;min-width:0}
+.hui27 .f-l{font:600 15px/1.4 var(--sans);color:#1a1a1a;padding:0}
+.hui27 .f-l i{color:var(--tan);font-style:normal}
+.hui27 .f-l em{font-style:normal;font-weight:400;color:#666}
+.hui27 .f-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.hui27 .f-grid--2{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.hui27 .rsvp-form input[type=text],.hui27 .rsvp-form input[type=email],.hui27 .rsvp-form input[type=tel],.hui27 .rsvp-form textarea{width:100%;font:400 16px/1.5 var(--sans);color:#1a1a1a;background:var(--card);border:1px solid #cfd8d1;border-radius:8px;padding:12px 14px;transition:border-color .2s,box-shadow .2s}
+.hui27 .rsvp-form textarea{resize:vertical;min-height:96px}
+.hui27 .rsvp-form input:focus,.hui27 .rsvp-form textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(36,75,58,.15);background:#fff}
+.hui27 .rsvp-form .is-bad{border-color:#b5523b!important;box-shadow:0 0 0 3px rgba(181,82,59,.12)}
+.hui27 .chips{display:flex;flex-wrap:wrap;gap:8px}
+.hui27 .chips label{position:relative;cursor:pointer}
+.hui27 .chips input{position:absolute;opacity:0;width:1px;height:1px}
+.hui27 .chips span{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid #cfd8d1;border-radius:999px;background:#fff;font:500 14.5px/1.3 var(--sans);color:#333;transition:background .15s,border-color .15s,color .15s}
+.hui27 .chips label:hover span{border-color:var(--green)}
+.hui27 .chips input:checked+span{background:var(--green);border-color:var(--green);color:#fff}
+.hui27 .chips input:focus-visible+span{outline:3px solid var(--sage);outline-offset:2px}
+.hui27 .chips--days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.hui27 .chips--days span{flex-direction:column;align-items:flex-start;gap:2px;border-radius:10px;padding:12px 14px;height:100%;font-size:14px}
+.hui27 .chips--days b{font:600 11px/1.3 var(--sans);letter-spacing:.1em;white-space:nowrap;text-transform:uppercase;color:var(--tan)}
+.hui27 .chips--days input:checked+span b{color:var(--sage)}
+.hui27 .f-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;padding-top:4px}
+.hui27 .btn--submit{margin:0;border:0;cursor:pointer;background:var(--green);color:#fff!important}
+.hui27 .btn--submit:hover{background:#1c3d2f}
+.hui27 .btn--submit[disabled]{opacity:.6;cursor:default;transform:none}
+.hui27 .rsvp-band .f-status{font-size:14.5px;color:#555}
+.hui27 .rsvp-band .f-status.is-error{color:#b5523b}
+.hui27 .rsvp-done h3{font:400 clamp(26px,3vw,34px)/1.2 var(--serif);color:var(--green);margin:10px 0 12px}
+.hui27 .rsvp-done .label{color:var(--tan)}
+.hui27 .rsvp-band>p.email{margin-top:28px}
+.hui27 .rsvp-form [hidden]{display:none!important}
+.hui27 .valley{height:clamp(340px,52vh,560px)!important}
+@media (max-width:900px){.hui27 .chips--days{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.hui27 .f-grid,.hui27 .f-grid--2{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<div class="hui27">
+  <header class="cover" id="cover">
+    <div class="cover-bg" style="--hero:url('../img/hui-hero.jpg')"></div>
+    <div class="cover-inner">
+      <img class="mark" src="../img/biome-logo-white.png" alt="Biome Trust" width="555" height="196">
+      <h1><em>Growing a</em><br>Regenerative Future</h1>
+      <p class="lead">How might we strengthen the relationships, knowledge and resources needed for life to thrive across generations?</p>
+      <p class="sub"><span>Biome Hui</span><span class="dot" aria-hidden="true"> · </span><span>23–26 Feb 2027</span><span class="dot" aria-hidden="true"> · </span><span>Mangaroa Farms, NZ</span></p>
+    </div>
+    <a class="scroll-cue" href="#invitation" aria-label="Scroll to the invitation">
+      <span>Scroll</span>
+      <svg width="22" height="26" viewBox="0 0 22 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3v18M4 14l7 7 7-7"/></svg>
+    </a>
+  </header>
+
+  <section class="band" id="invitation">
+    <div class="wrap">
+      <h2 class="kia">An Invitation to Gather</h2>
+      <div class="letter">
+        <div>
+          <p class="lede">Across Aotearoa and beyond, people and organisations within the Biome ecosystem are restoring landscapes, reimagining education, developing regenerative finance, measuring ecological change, and strengthening communities.</p>
+          <p>Each brings unique knowledge, relationships, and gifts. Yet the potential of our work extends far beyond what any one organisation can accomplish alone.</p>
+          <p class="q">What becomes possible when we bring our gifts into relationship?</p>
+        </div>
+        <div>
+          <p>This February, <a href="https://biometrust.earth">Biome Trust</a> invites our grantees, collaborators, and partners to gather at <a href="https://mangaroa.org">Mangaroa Farms</a> for four days of connection, shared learning, and collective inquiry.</p>
+          <p>Our intention is <strong>to deepen the weave across the Biome ecosystem</strong>, strengthening relationships, learning from one another, and discovering opportunities for reciprocal support and collaboration.</p>
+          <p>This is not a conventional conference. There is no expectation to pitch, perform, or arrive with answers. Instead, we will create space for generous listening, honest reflection, time on the whenua, and conversations that might not otherwise happen.</p>
+        </div>
+      </div>
+      <a class="scroll-cue scroll-cue--inline" href="#programme" aria-label="Scroll to the programme">
+        <span>Scroll</span>
+        <svg width="22" height="26" viewBox="0 0 22 26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3v18M4 14l7 7 7-7"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <section class="inq" id="programme">
+    <div class="wrap">
+      <div class="inq-card">
+      <h2 class="kia reveal">Four Interconnected Inquiries</h2>
+      <p class="inq-sub reveal">Each day offers a distinct inquiry, but the deeper purpose lies in the connections between them.</p>
+      <div class="irows">
+        <div class="irow reveal">
+          <div><p class="label">Tue 23 Feb</p><h3>Land Regeneration</h3></div>
+          <p class="desc">Land stewards, ecological practitioners and community leaders share what it takes to restore soil, water, biodiversity and food systems. We'll explore practical approaches to regeneration, intergenerational stewardship and collaboration across landscapes.</p>
+        </div>
+        <div class="irow reveal">
+          <div><p class="label">Wed 24 Feb</p><h3>Frontier Ecology</h3></div>
+          <p class="desc">How satellites, AI and measurement tools can support life systems. We'll share emerging tools, methods and practical experience, and ask how measurement can better serve the living world.</p>
+        </div>
+        <div class="irow reveal">
+          <div><p class="label">Thu 25 Feb</p><h3>Regenerative Finance</h3></div>
+          <p class="desc">How philanthropy, investment and new financial tools can resource long-term regeneration. Featuring <a href="https://maearth.com">Ma Earth</a>'s upcoming Aotearoa campaign, with time for funders, practitioners and partners to explore how capital, knowledge and relationships can back regenerative projects.</p>
+        </div>
+        <div class="irow reveal">
+          <div><p class="label">Fri 26 Feb</p><h3>Regenerating Ourselves</h3></div>
+          <p class="desc">Cultivating the capacities, relationships and ways of being that help people of every age learn, evolve and thrive across generations. Educators, rangatahi, cultural practitioners and community leaders come together to ask how we keep growing in a fast-changing world.</p>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="living pale" id="living-hui">
+    <div class="living-text reveal">
+      <h2 class="kia">A Living Hui</h2>
+      <p class="lede">Each day offers its own inquiry. The deeper purpose lies in the connections between them.</p>
+      <p>Days combine facilitated conversations, listening walks, ecosystem mapping and time on the land, with farm-fresh kai, optional morning yoga, shared meals, waiata and evenings around the fire.</p>
+      <p>The aim is stronger relationships, a deeper understanding of one another's work, and new possibilities for sharing knowledge, resources and opportunities.</p>
+    </div>
+    <div class="living-img" role="img" aria-label="Life on the land at Mangaroa Farms" style="--img:url('../img/hui-hero.jpg')"></div>
+  </section>
+
+  <section class="living mg" id="mangaroa">
+    <div class="mg-logo reveal"><a href="https://mangaroa.org" aria-label="Mangaroa Farms"><img class="mlogo" src="../img/mangaroa-logo.png" alt="Mangaroa Farms" width="424" height="200"></a></div>
+    <div class="living-text reveal">
+      <h2 class="kia">Gathering at Mangaroa</h2>
+      <p class="lede"><a href="https://mangaroa.org">Mangaroa Farms</a> is a working regenerative landscape in the Mangaroa Valley, near Wellington, bringing together ecological restoration, food production, education and community.</p>
+      <p>The whenua will be both our gathering place and a living part of our shared learning.</p>
+    </div>
+  </section>
+
+  <div class="valley" role="img" aria-label="Aerial view of the Mangaroa and Whitemans valleys, Upper Hutt"></div>
+
+  <section class="rsvp-band" id="rsvp">
+    <div class="wrap reveal">
+      <p class="label">RSVP by 20 January 2027</p>
+      <h2>Join us <em>on the whenua</em></h2>
+      <p class="one">Pick your days and request a bed or travel support below.</p>
+    </div>
+    <div class="form-wrap reveal">
+      <form class="rsvp-form" id="rsvp-form" novalidate>
+        <div class="f-grid">
+          <label class="f"><span class="f-l">Full name <i aria-hidden="true">*</i></span><input type="text" name="entry.1589640893" autocomplete="name" required></label>
+          <label class="f"><span class="f-l">Email address <i aria-hidden="true">*</i></span><input type="email" name="entry.1316851321" autocomplete="email" required></label>
+          <label class="f"><span class="f-l">Mobile number <i aria-hidden="true">*</i></span><input type="tel" name="entry.1400221983" autocomplete="tel" required></label>
+        </div>
+
+        <fieldset class="f">
+          <legend class="f-l">Which group were you invited as?</legend>
+          <div class="chips">
+            <label><input type="radio" name="entry.1957863274" value="Weaver"><span>Weaver</span></label>
+            <label><input type="radio" name="entry.1957863274" value="Cross subject leader"><span>Cross subject leader</span></label>
+            <label><input type="radio" name="entry.1957863274" value="Subject leader"><span>Subject leader</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="f">
+          <legend class="f-l">Which days will you be attending? <em>Please refer to your invitation email.</em></legend>
+          <div class="chips chips--days">
+            <label><input type="checkbox" name="entry.1919916651" value="Monday 22 February - Welcome Gathering"><span><b>Mon 22 Feb</b>Welcome Gathering</span></label>
+            <label><input type="checkbox" name="entry.1919916651" value="Tuesday 23 February - Land Regeneration"><span><b>Tue 23 Feb</b>Land Regeneration</span></label>
+            <label><input type="checkbox" name="entry.1919916651" value="Wednesday 24 February - Measuring Regeneration"><span><b>Wed 24 Feb</b>Frontier Ecology</span></label>
+            <label><input type="checkbox" name="entry.1919916651" value="Thursday 25 February - Regenerative Finance"><span><b>Thu 25 Feb</b>Regenerative Finance</span></label>
+            <label><input type="checkbox" name="entry.1919916651" value="Friday 26 February - Regenerating Ourselves"><span><b>Fri 26 Feb</b>Regenerating Ourselves</span></label>
+          </div>
+        </fieldset>
+
+        <div class="f-grid f-grid--2">
+          <fieldset class="f">
+            <legend class="f-l">Would you like to request on-site accommodation?</legend>
+            <div class="chips">
+              <label><input type="radio" name="entry.1220409531" value="Yes"><span>Yes</span></label>
+              <label><input type="radio" name="entry.1220409531" value="No"><span>No</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="f">
+            <legend class="f-l">Will you need support with transport to, from or during the hui?</legend>
+            <div class="chips">
+              <label><input type="radio" name="entry.293473509" value="Yes"><span>Yes</span></label>
+              <label><input type="radio" name="entry.293473509" value="No"><span>No</span></label>
+            </div>
+          </fieldset>
+        </div>
+
+        <label class="f"><span class="f-l">How will you be travelling to the hui?</span><input type="text" name="entry.1061717840"></label>
+        <label class="f f-transport" hidden><span class="f-l">Please tell us what transport support you need</span><textarea name="entry.688485071" rows="3"></textarea></label>
+
+        <fieldset class="f">
+          <legend class="f-l">What is your primary connection or area of focus within the Biome ecosystem?</legend>
+          <div class="chips">
+            <label><input type="radio" name="entry.1158161665" value="Land Regeneration"><span>Land Regeneration</span></label>
+            <label><input type="radio" name="entry.1158161665" value="MRV and Ecological Monitoring"><span>MRV and Ecological Monitoring</span></label>
+            <label><input type="radio" name="entry.1158161665" value="Regenerative Finance and Philanthropy"><span>Regenerative Finance and Philanthropy</span></label>
+            <label><input type="radio" name="entry.1158161665" value="Education and Human Development"><span>Education and Human Development</span></label>
+            <label><input type="radio" name="entry.1158161665" value="Community Leadership and Culture"><span>Community Leadership and Culture</span></label>
+            <label><input type="radio" name="entry.1158161665" value="Partner or Collaborator"><span>Partner or Collaborator</span></label>
+          </div>
+        </fieldset>
+
+        <label class="f"><span class="f-l">Dietary requirements, accessibility needs or other notes</span><textarea name="entry.1041874441" rows="4"></textarea></label>
+
+        <div class="f-foot">
+          <button class="btn btn--submit" type="submit">Send my RSVP <span aria-hidden="true">→</span></button>
+          <p class="f-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+      <div class="rsvp-done" id="rsvp-done" hidden tabindex="-1">
+        <p class="label">RSVP received</p>
+        <h3>Ngā mihi, we've got your RSVP.</h3>
+        <p>We'll be in touch about rooms and travel closer to the time. If anything changes, email <a href="mailto:events@biometrust.earth">events@biometrust.earth</a>.</p>
+      </div>
+    </div>
+    <p class="email">Questions? <a href="mailto:events@biometrust.earth">events@biometrust.earth</a></p>
+  </section>
+
+  <section class="strip" aria-label="Key details">
+    <div class="wrap">
+      <dl>
+        <div><dt class="label">When</dt><dd>23–26 February 2027<span class="sub">Optional welcome, Mon 22 Feb</span></dd></div>
+        <div><dt class="label">Where</dt><dd><span class="pin"><svg width="11" height="14" viewBox="0 0 24 30" aria-hidden="true"><path fill="#244B3A" d="M12 0C5.4 0 0 5.2 0 11.7 0 20.4 12 30 12 30s12-9.6 12-18.3C24 5.2 18.6 0 12 0zm0 16.4a4.7 4.7 0 1 1 0-9.4 4.7 4.7 0 0 1 0 9.4z"/></svg><a href="https://www.google.com/maps/search/?api=1&query=Mangaroa+Farms+Upper+Hutt">Mangaroa Farms, Upper Hutt</a></span></dd></div>
+        <div><dt class="label">Guests</dt><dd>Grantees, collaborators, partners &amp; invited guests</dd></div>
+        <div><dt class="label">RSVP</dt><dd>By 20 January 2027</dd></div>
+      </dl>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <img class="foot-logo" src="../img/biome-trust-logo.png" alt="Biome Trust">
+        <div class="foot-signup">
+          <p class="foot-signup-h">Get updates from the Biome ecosystem</p>
+          <form class="nl-form" novalidate>
+            <input type="email" name="email" placeholder="Enter your email" aria-label="Your email" autocomplete="email" required>
+            <button class="nl-btn" type="submit">Subscribe</button>
+          </form>
+          <p class="nl-status" role="status" aria-live="polite"></p>
+        </div>
+        <div class="foot-social">
+      <a href="https://www.instagram.com/biometrust.earth/" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="https://www.facebook.com/biometrust.earth" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M15.2 8.4h-1.4a1.8 1.8 0 0 0-1.8 1.8v1.6h3l-.45 3h-2.55V21"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/company/biometrust/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 10.5v6M7.5 7.6v.1M11.5 16.5v-3.2a2 2 0 0 1 4 0v3.2"/></svg>
+      </a>
+      <a href="https://www.x.com/biometrust" target="_blank" rel="noopener" aria-label="X">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4l16 16M20 4L4 20"/></svg>
+      </a>
+      <a href="https://bsky.app/profile/biometrust.bsky.social" target="_blank" rel="noopener" aria-label="Bluesky">
+        <svg width="19" height="19" viewBox="0 0 568 501" fill="currentColor" aria-hidden="true"><path d="M123.121 33.664C188.241 82.553 258.281 181.681 284 234.873c25.719-53.192 95.759-152.32 160.879-201.209C491.866-1.612 568-28.906 568 57.946c0 17.345-9.945 145.713-15.778 166.555-20.275 72.453-94.155 90.933-159.875 79.748 114.875 19.551 144.097 84.311 80.986 149.071-119.86 122.992-172.272-30.859-185.702-70.281-2.462-7.227-3.614-10.608-3.631-7.733-.017-2.875-1.169.506-3.631 7.733-13.43 39.422-65.842 193.273-185.702 70.281-63.111-64.76-33.889-129.52 80.986-149.071-65.72 11.185-139.6-7.295-159.875-79.748C9.945 203.659 0 75.291 0 57.946 0-28.906 76.134-1.612 123.121 33.664Z"/></svg>
+      </a>
+        </div>
+      </div>
+      <nav class="foot-cols">
+        <div class="foot-col">
+          <h3>Explore</h3>
+          <a href="https://impact.biometrust.earth/#partners-title">Our Giftees</a>
+          <a href="https://impact.biometrust.earth/#approach-title">Our Approach</a>
+          <a href="https://impact.biometrust.earth/#endowment-title">Endowment</a>
+          <a href="https://impact.biometrust.earth/#numbers">Giving by Numbers</a>
+          <a href="https://biometrust.earth/about" target="_blank" rel="noopener">About Us</a>
+          <a href="https://biometrust.earth/contact" target="_blank" rel="noopener">Contact</a>
+        </div>
+        <div class="foot-col">
+          <h3>Our Initiatives</h3>
+          <a href="https://mangaroa.org">Mangaroa Farms</a>
+          <a href="https://maearth.com">Ma Earth</a>
+          <a href="https://impact.biometrust.earth/">Impact</a>
+        </div>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <div class="foot-left">
+        <p class="foot-copy">&copy; <span id="foot-year">2026</span> Biome Trust. All rights reserved.</p>
+        <p class="foot-addr">Biome Trust &middot; 52 Mangaroa Valley Road, Upper Hutt, WLG 5371</p>
+      </div>
+      <p class="foot-meta">Biome Hui 2027 &middot; 23&ndash;26 February 2027</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+addEventListener('load',()=>setTimeout(()=>{for(const el of document.querySelectorAll('.hui27 .mark,.hui27 .cover h1,.hui27 .cover .sub,.hui27 .scroll-cue')){if(parseFloat(getComputedStyle(el).opacity)<.9){el.style.animation='none';el.style.opacity='1';el.style.transform='none'}}},3000));
+</script>
+<script>
+(()=>{const els=document.querySelectorAll('.hui27 .reveal');
+if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -8% 0px'});
+els.forEach(e=>io.observe(e));
+setTimeout(()=>els.forEach(e=>{if(e.getBoundingClientRect().top<innerHeight)e.classList.add('in')}),3000);})();
+// Newsletter sign-up. Klaviyo's client endpoint takes the account's public
+// key, so nothing secret ships in the page; the list is Biome Trust's own
+// "Email List" (single opt-in).
+(() => {
+  const COMPANY = 'UZXSkU';
+  const LIST = 'UXun9v';
+  // two forms now, the band's and the footer's, so each finds its own status line
+  for (const form of document.querySelectorAll('form.nl-form')) wire(form);
+  function wire(form) {
+  const status = form.parentElement.querySelector('.nl-status');
+  const btn = form.querySelector('button');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = form.email.value.trim();
+    const first = form.first ? form.first.value.trim() : '';
+    status.classList.remove('is-error');
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      status.textContent = 'Please enter a valid email address.';
+      status.classList.add('is-error');
+      return;
+    }
+    btn.disabled = true;
+    status.textContent = 'Signing you up…';
+    const profile = { type: 'profile', attributes: { email } };
+    if (first) profile.attributes.first_name = first;
+    try {
+      const res = await fetch('https://a.klaviyo.com/client/subscriptions/?company_id=' + COMPANY, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', revision: '2024-10-15' },
+        body: JSON.stringify({
+          data: {
+            type: 'subscription',
+            attributes: { profile: { data: profile } },
+            relationships: { list: { data: { type: 'list', id: LIST } } }
+          }
+        })
+      });
+      if (res.ok) {
+        form.reset();
+        status.textContent = 'Ngā mihi, you will hear from us soon.';
+      } else {
+        status.textContent = 'Something went wrong. Please try again, or sign up at biometrust.earth.';
+        status.classList.add('is-error');
+      }
+    } catch (err) {
+      status.textContent = 'Something went wrong. Please try again, or sign up at biometrust.earth.';
+      status.classList.add('is-error');
+    }
+    btn.disabled = false;
+  });
+  }
+})();
+
+</script>
+<script>
+// RSVP form: posts straight into the Biome Hui 2027 Google Form, so responses land in the same sheet.
+(()=>{
+  const ACTION='https://docs.google.com/forms/d/e/1FAIpQLSe-UZGAdsUCbnJjNXzFVgyA9YkT7euV4qnuwx2iM6ISU4mfuQ/formResponse';
+  const form=document.getElementById('rsvp-form'),done=document.getElementById('rsvp-done');
+  if(!form)return;
+  const status=form.querySelector('.f-status'),btn=form.querySelector('button[type=submit]');
+  const tWrap=form.querySelector('.f-transport');
+  form.querySelectorAll('input[name="entry.293473509"]').forEach(r=>r.addEventListener('change',()=>{tWrap.hidden=!(r.checked&&r.value==='Yes')}));
+  form.addEventListener('input',e=>e.target.classList.remove('is-bad'));
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    status.classList.remove('is-error');
+    let bad=null;
+    form.querySelectorAll('[required]').forEach(el=>{
+      const ok=el.type==='email'?/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value.trim()):el.value.trim()!=='';
+      el.classList.toggle('is-bad',!ok); if(!ok&&!bad)bad=el;
+    });
+    if(bad){status.textContent='Please fill in your name, a valid email and your mobile number.';status.classList.add('is-error');bad.focus();return}
+    const body=new URLSearchParams();
+    for(const [k,v] of new FormData(form)){ if(String(v).trim()!=='') body.append(k,String(v).trim()); }
+    btn.disabled=true; status.textContent='Sending…';
+    try{
+      await fetch(ACTION,{method:'POST',mode:'no-cors',body});
+      form.hidden=true; done.hidden=false; done.focus();
+    }catch(err){
+      status.textContent='Something went wrong. Please try again, or email events@biometrust.earth.';
+      status.classList.add('is-error'); btn.disabled=false;
+    }
+  });
+})();
+</script>
+</body></html>
