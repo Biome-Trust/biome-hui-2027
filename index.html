@@ -1170,6 +1170,14 @@ body{background:#1c1c1c}
 .hui27 .living-img{min-height:420px;background:#1b3a2d var(--img) center 40%/cover no-repeat}
 @media (max-width:760px){.hui27 .living{grid-template-columns:minmax(0,1fr)}.hui27 .living-text{padding:56px max(5vw,20px)}.hui27 .living-img{min-height:300px}}
 
+/* hosted at Mangaroa: same columns as A Living Hui, text block 15% wider */
+.hui27 .mg{background:#fff}
+.hui27 .mg-logo{display:flex;align-items:flex-start;justify-content:center;padding:clamp(56px,9vh,110px) 20px 0}
+.hui27 .mg .living-text{padding-right:max(max(5vw,20px),calc((100vw - 1120px)/2 + max(5vw,20px) - 9.1vw))}
+.hui27 .mg .living-text p{max-width:none}
+@media (min-width:1100px){.hui27 .mg h2.kia{white-space:nowrap;font-size:clamp(34px,3.05vw,46px)}}
+@media (max-width:760px){.hui27 .mg-logo{justify-content:flex-start;padding:56px max(5vw,20px) 0}.hui27 .mg .living-text{padding-top:28px}}
+
 /* RSVP banner */
 .hui27 .rsvp-band{background:var(--green);color:#fff;text-align:center;padding:clamp(64px,10vh,120px) 0}
 .hui27 .rsvp-band .label{color:var(--sage)}
@@ -1275,14 +1283,12 @@ body{background:#1c1c1c}
     <div class="living-img" role="img" aria-label="Life on the land at Mangaroa Farms" style="--img:url('img/hui-hero.jpg')"></div>
   </section>
 
-  <section class="hband" id="mangaroa">
-    <div class="wrap split reveal">
-      <div><a href="https://mangaroa.org" aria-label="Mangaroa Farms"><img class="mlogo" src="img/mangaroa-logo.png" alt="Mangaroa Farms" width="424" height="200"></a></div>
-      <div class="words">
-        <h2 class="kia">Hosted at Mangaroa Farms</h2>
-        <p class="lede"><a href="https://mangaroa.org">Mangaroa Farms</a> is a working regenerative landscape in the Mangaroa Valley, near Wellington, bringing together ecological restoration, food production, education and community.</p>
-        <p>The whenua will be both our gathering place and a living part of our shared learning.</p>
-      </div>
+  <section class="living mg" id="mangaroa">
+    <div class="mg-logo reveal"><a href="https://mangaroa.org" aria-label="Mangaroa Farms"><img class="mlogo" src="img/mangaroa-logo.png" alt="Mangaroa Farms" width="424" height="200"></a></div>
+    <div class="living-text reveal">
+      <h2 class="kia">Hosted at Mangaroa Farms</h2>
+      <p class="lede"><a href="https://mangaroa.org">Mangaroa Farms</a> is a working regenerative landscape in the Mangaroa Valley, near Wellington, bringing together ecological restoration, food production, education and community.</p>
+      <p>The whenua will be both our gathering place and a living part of our shared learning.</p>
     </div>
   </section>
 
