@@ -156,6 +156,12 @@ body{background:#1c1c1c}
 @media (prefers-reduced-motion:reduce){.hui27 .reveal{opacity:1;transform:none;transition:none}}
 @media (max-width:760px){.hui27 .irow{grid-template-columns:minmax(0,1fr);gap:6px}.hui27 .irow p.desc{margin-top:6px}}
 
+/* inquiries box - as on the A4 invitation */
+.hui27 .inq-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(28px,4vw,52px) clamp(22px,4vw,56px) clamp(10px,1.5vw,18px)}
+.hui27 .inq-card h2.kia{font-style:italic;color:var(--tan);font-size:clamp(28px,3.6vw,44px);margin-bottom:clamp(18px,2.5vw,30px)}
+.hui27 .inq-card .irow:first-child{border-top-color:var(--rule)}
+.hui27 .inq-card .irow+.irow{border-top:1px solid var(--rule)}
+
 /* horizontal sections: heading left, words right */
 .hui27 .hband{padding:clamp(56px,9vh,110px) 0}
 .hui27 .hband.pale{background:var(--pale)}
@@ -269,6 +275,7 @@ body{background:#1c1c1c}
 
   <section class="inq" id="programme">
     <div class="wrap">
+      <div class="inq-card">
       <h2 class="kia reveal">Four Interconnected Inquiries</h2>
       <div class="irows">
         <div class="irow reveal">
@@ -287,6 +294,7 @@ body{background:#1c1c1c}
           <div><p class="label">Fri 26 Feb</p><h3>Regenerating Ourselves</h3></div>
           <p class="desc">Cultivating the capacities, relationships and ways of being that help people of every age learn, evolve and thrive across generations. Educators, rangatahi, cultural practitioners and community leaders come together to ask how we keep growing in a fast-changing world.</p>
         </div>
+      </div>
       </div>
     </div>
   </section>
