@@ -56,7 +56,7 @@ css = '''
 .hui27 .rsvp-done .label{color:var(--tan)}
 .hui27 .rsvp-band>p.email{margin-top:28px}
 .hui27 .rsvp-form [hidden]{display:none!important}
-.hui27 .valley{height:clamp(340px,52vh,560px)!important}
+@media (min-width:641px){.hui27 .valley{height:clamp(340px,52vh,560px)!important}}
 @media (max-width:640px){.hui27 .f-grid,.hui27 .f-grid--2{grid-template-columns:minmax(0,1fr)}}
 '''
 i = s.rindex('</style>'); s = s[:i] + css + s[i:]

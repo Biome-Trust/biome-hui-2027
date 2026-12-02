@@ -173,7 +173,7 @@ body{background:#1c1c1c}
 .hui27 .split p+p{margin-top:18px}
 .hui27 .split .words p{max-width:58ch;color:#1a1a1a}
 .hui27 .split .words .lede{font:500 clamp(18px,1.9vw,21px)/1.6 var(--sans);color:#444}
-.hui27 .mlogo{width:225px;height:auto;display:block;margin-bottom:26px}
+.hui27 .mlogo{width:248px;height:auto;display:block;margin-bottom:26px}
 @media (max-width:760px){.hui27 .split{grid-template-columns:minmax(0,1fr)}}
 
 /* a living hui: words left, full-bleed photo right */
@@ -190,7 +190,7 @@ body{background:#1c1c1c}
 /* hosted at Mangaroa: same columns as A Living Hui, text block 15% wider */
 .hui27 .mg{background:#fff}
 .hui27 .mg{align-items:center}
-.hui27 .mg-logo{display:flex;align-items:center;justify-content:center;align-self:stretch;padding:clamp(40px,6vh,80px) 20px}
+.hui27 .mg-logo{display:flex;align-items:center;justify-content:flex-end;align-self:stretch;padding:clamp(40px,6vh,80px) calc((50vw - 248px)/4) clamp(40px,6vh,80px) 20px}
 .hui27 .mg-logo a{display:block}
 .hui27 .mg .mlogo{margin:0 auto}
 .hui27 .mg .living-text{padding-top:clamp(72px,11vh,130px);padding-bottom:clamp(72px,11vh,130px)}
@@ -237,6 +237,31 @@ body{background:#1c1c1c}
 }
 @media (prefers-reduced-motion:reduce){.hui27 .btn{transition:none}.hui27 .btn:hover{transform:none}}
 
+/* phones */
+@media (max-width:640px){
+  .hui27 .wrap{padding:0 20px}
+  .hui27 .band{padding:56px 0 32px}
+  .hui27 .scroll-cue--inline{margin-top:36px}
+  .hui27 .inq{padding:28px 0 64px}
+  .hui27 .inq .wrap{padding:0 12px}
+  .hui27 .inq-card{padding:28px 18px 4px;border-radius:10px}
+  .hui27 .inq-sub{margin-bottom:22px}
+  .hui27 .irow{padding:20px 0}
+  .hui27 .irow h3{font-size:24px}
+  .hui27 .irow p.desc{font-size:16px;margin-top:8px}
+  .hui27 .living-text{padding:48px 20px}
+  .hui27 .living-img{min-height:260px}
+  .hui27 .mg .mlogo{width:180px}
+  .hui27 .mg-logo{padding:48px 20px 0!important}
+  .hui27 .mg .living-text{padding:24px 20px 48px}
+  .hui27 .valley{height:240px!important}
+  .hui27 .rsvp-band{padding:56px 0}
+  .hui27 .rsvp-band h2{font-size:36px}
+  .hui27 .btn{padding:16px 28px}
+  .hui27 .strip{padding:28px 0}
+  .hui27 .strip dl{gap:22px 18px}
+}
+
 /* v2: RSVP form on the page, posting straight into the Google Form */
 .hui27 .form-wrap{max-width:920px;margin:clamp(32px,5vw,52px) auto 0;padding:0 max(5vw,20px)}
 .hui27 .rsvp-form,.hui27 .rsvp-done{background:#fff;color:var(--ink);text-align:left;border-radius:14px;padding:clamp(24px,4vw,48px);box-shadow:0 18px 50px rgba(0,0,0,.18)}
@@ -277,7 +302,7 @@ body{background:#1c1c1c}
 .hui27 .rsvp-done .label{color:var(--tan)}
 .hui27 .rsvp-band>p.email{margin-top:28px}
 .hui27 .rsvp-form [hidden]{display:none!important}
-.hui27 .valley{height:clamp(340px,52vh,560px)!important}
+@media (min-width:641px){.hui27 .valley{height:clamp(340px,52vh,560px)!important}}
 @media (max-width:640px){.hui27 .f-grid,.hui27 .f-grid--2{grid-template-columns:minmax(0,1fr)}}
 </style>
 
