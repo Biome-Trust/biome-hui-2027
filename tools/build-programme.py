@@ -133,7 +133,7 @@ css = '''<style>
 .hui27 .intro{padding:clamp(56px,9vh,110px) 0 clamp(40px,6vh,72px)}
 .hui27 .intro .letter .lede{margin-bottom:0}
 .hui27 .intro .label{margin-bottom:12px;color:var(--tan)}
-.hui27 .intro-card .label{font:italic 400 clamp(20px,1.9vw,23px)/1.25 var(--serif);letter-spacing:0;text-transform:none;margin-bottom:0}
+.hui27 .intro-card .label{font:italic 400 clamp(23px,2.2vw,26.5px)/1.2 var(--serif);letter-spacing:0;text-transform:none;margin-bottom:0}
 .hui27 .intro-card .label+p{margin-top:12px}
 .hui27 .intro h2.kia{text-align:center}
 .hui27 .intro-cards{align-items:stretch}
