@@ -166,7 +166,8 @@ css = '''<style>
 .hui27 .weave{background:var(--green);color:#fff;text-align:center;padding:clamp(64px,10vh,120px) 0}
 .hui27 .weave h2{font:400 clamp(32px,4.4vw,50px)/1.1 var(--serif);color:#fff;margin:0 0 16px}
 .hui27 .weave p{color:#dfe7dd;max-width:56ch;margin:0 auto}
-.hui27 .weave p.quote{font:italic 400 clamp(20px,2.2vw,26px)/1.4 var(--serif);color:#fff;margin:clamp(40px,6vw,56px) auto 0;max-width:30ch;text-wrap:balance}
+.hui27 .weave p.quote{font:italic 400 clamp(20px,2.2vw,26px)/1.4 var(--serif);color:#fff;margin:clamp(40px,6vw,56px) auto 0;max-width:none;text-wrap:balance}
+@media (max-width:760px){.hui27 .weave p.quote{max-width:30ch}.hui27 .weave .d-br{display:none}}
 .hui27 .weave .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
 .hui27 .weave .btn{margin-top:0}
 .hui27 .btn--ghost{background:transparent!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
@@ -227,7 +228,7 @@ body = f'''<div class="hui27">
       <div class="btns">
         <a class="btn" href="{pre}v2/">RSVP <span aria-hidden="true">→</span></a>
       </div>
-      <p class="quote">Regeneration is not something any of us can accomplish alone. It is something we grow together.</p>
+      <p class="quote">Regeneration is not something any of us can accomplish alone.<br class="d-br"> It is something we grow together.</p>
     </div>
   </section>
 </div>
