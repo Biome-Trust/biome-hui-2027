@@ -160,7 +160,7 @@ css = '''<style>
 
 body = f'''<div class="hui27">
   <header class="cover cover--short" id="cover">
-    <a class="back" href="{pre}">← Invitation</a>
+    <a class="back" href="{pre}v2/">← Invitation</a>
     <div class="cover-bg" style="--hero:url('{pre}img/hui-hero.jpg')"></div>
     <div class="cover-inner">
       <img class="mark" src="{pre}img/biome-logo-white.png" alt="Biome Trust" width="555" height="196">
@@ -200,8 +200,8 @@ body = f'''<div class="hui27">
       <p>We will make space for deep listening, shared learning, informal conversations, and connections across the four themes.</p>
       <p class="quote">Regeneration is not something any of us can accomplish alone. It is something we grow together.</p>
       <div class="btns">
-        <a class="btn" href="{pre}#rsvp">RSVP for the hui <span aria-hidden="true">→</span></a>
-        <a class="btn btn--ghost" href="{pre}">Back to the invitation</a>
+        <a class="btn" href="{pre}v2/#rsvp">RSVP for the hui <span aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost" href="{pre}v2/">Back to the invitation</a>
       </div>
     </div>
   </section>
