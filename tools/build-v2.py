@@ -4,12 +4,12 @@ src, out, prefix = sys.argv[1], sys.argv[2], sys.argv[3]   # prefix: '' for its 
 s = open(src).read()
 form = open(__import__('os').path.join(__import__('os').path.dirname(__file__),'rsvp-form.html')).read()
 
-old = '''      <p class="one">Pick your days and request a bed or travel support in the form.</p>
+old = '''      <p class="one">Pick your days and request a bed <br class="m-br">or travel support in the form.</p>
       <a class="btn" href="https://forms.gle/xUamDdzJriXFbtjb9">RSVP for the hui <span aria-hidden="true">→</span></a>
       <p class="email">Questions? <a href="mailto:events@biometrust.earth">events@biometrust.earth</a></p>
     </div>'''
 assert old in s
-s = s.replace(old, '''      <p class="one">Pick your days and request a bed or travel support below.</p>
+s = s.replace(old, '''      <p class="one">Pick your days and request a bed <br class="m-br">or travel support below.</p>
     </div>
     <div class="form-wrap reveal">
 ''' + form + '''    </div>
