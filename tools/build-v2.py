@@ -4,12 +4,12 @@ src, out, prefix = sys.argv[1], sys.argv[2], sys.argv[3]   # prefix: '' for its 
 s = open(src).read()
 form = open(__import__('os').path.join(__import__('os').path.dirname(__file__),'rsvp-form.html')).read()
 
-old = '''      <p class="one">Pick your days and request a bed <br class="m-br">or travel support in the form.</p>
+old = '''      <p class="one">Pick your days and request a room <br class="m-br">or travel support in the form.</p>
       <a class="btn" href="https://forms.gle/xUamDdzJriXFbtjb9">RSVP for the hui <span aria-hidden="true">→</span></a>
       <p class="email">Questions? <a href="mailto:events@biometrust.earth">events@biometrust.earth</a></p>
     </div>'''
 assert old in s
-s = s.replace(old, '''      <p class="one">Pick your days and request a bed <br class="m-br">or travel support below.</p>
+s = s.replace(old, '''      <p class="one">Pick your days and request a room <br class="m-br">or travel support below.</p>
     </div>
     <div class="form-wrap reveal">
 ''' + form + '''    </div>
@@ -55,6 +55,17 @@ css = '''
 .hui27 .rsvp-done h3{font:400 clamp(26px,3vw,34px)/1.2 var(--serif);color:var(--green);margin:10px 0 12px}
 .hui27 .rsvp-done .label{color:var(--tan)}
 .hui27 .rsvp-band>p.email{margin-top:28px}
+.hui27 .sh-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.hui27 .sh{border:1px solid #dfe6e0;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:16px;background:#fbfcfb}
+.hui27 .rsvp-band .rsvp-form p.sh-h{font:600 15px/1.4 var(--sans);color:var(--green)}
+.hui27 .sh-h em{display:block;font-style:normal;font-weight:400;font-size:14px;color:#666}
+.hui27 .sh-f{border:0;margin:0;padding:0;min-width:0}
+.hui27 .sh-l{font:600 11px/1.3 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--tan);padding:0;margin-bottom:10px}
+.hui27 .chips--sm span{padding:8px 13px;font-size:14px}
+.hui27 .sh .chips--days span{padding:11px 14px;gap:12px}
+.hui27 .sh .chips--days b{flex:0 0 56px}
+.hui27 .rsvp-band .rsvp-form p.f-help{font-size:14.5px;color:#555;margin-top:12px}
+.hui27 .f-help a{color:var(--green)}
 .hui27 .rsvp-form [hidden],.hui27 .rsvp-done[hidden]{display:none!important}
 .hui27 .rsvp-done{margin-top:24px;outline:none}
 .hui27 .btn--submit.is-done{opacity:1;background:var(--green)}
@@ -62,7 +73,7 @@ css = '''
 .hui27 .rsvp-form :disabled{cursor:default}
 .hui27 .rsvp-form input:disabled+span{opacity:.75}
 @media (min-width:641px){.hui27 .valley{height:clamp(340px,52vh,560px)!important}}
-@media (max-width:640px){.hui27 .f-grid,.hui27 .f-grid--2{grid-template-columns:minmax(0,1fr)}.hui27 .f-foot{flex-direction:column;justify-content:center;text-align:center}.hui27 .rsvp-band .form-wrap{padding:0 20px}}
+@media (max-width:640px){.hui27 .sh-grid,.hui27 .f-grid,.hui27 .f-grid--2{grid-template-columns:minmax(0,1fr)}.hui27 .f-foot{flex-direction:column;justify-content:center;text-align:center}.hui27 .rsvp-band .form-wrap{padding:0 20px}}
 '''
 i = s.rindex('</style>'); s = s[:i] + css + s[i:]
 
@@ -74,6 +85,8 @@ js = r'''<script>
   if(!form)return;
   const status=form.querySelector('.f-status'),btn=form.querySelector('button[type=submit]');
   form.addEventListener('input',e=>e.target.classList.remove('is-bad'));
+  // Let a tapped shuttle choice be tapped again to clear it.
+  form.querySelectorAll('.sh input[type=radio]').forEach(r=>{r.addEventListener('pointerdown',()=>{r.dataset.was=r.checked?'1':''});r.addEventListener('click',()=>{if(r.dataset.was==='1'){r.checked=false;r.dataset.was=''}})});
   form.addEventListener('submit',async e=>{
     e.preventDefault();
     status.classList.remove('is-error');
@@ -84,7 +97,13 @@ js = r'''<script>
     });
     if(bad){status.textContent='Please fill in your name, a valid email and your mobile number.';status.classList.add('is-error');bad.focus();return}
     const body=new URLSearchParams();
-    for(const [k,v] of new FormData(form)){ if(String(v).trim()!=='') body.append(k,String(v).trim()); }
+    const fd=new FormData(form),g=k=>(fd.get(k)||'').trim();
+    for(const [k,v] of fd){ if(k.startsWith('entry.')&&String(v).trim()!=='') body.append(k,String(v).trim()); }
+    // Shuttle: each trip has its own date and time on the page; times go to the shuttle checkboxes, dates to the dates question.
+    ['pu_time','do_time'].forEach(k=>{ if(g(k)) body.append('entry.293473509',g(k)); });
+    const dates=[g('pu_date')&&'Pick-up: '+g('pu_date'),g('do_date')&&'Drop-off: '+g('do_date')].filter(Boolean).join(' | ');
+    if(dates) body.append('entry.688485071',dates);
+    if(g('travel_help')){ const n=g('entry.1860695815'); body.set('entry.1860695815','Needs other travel assistance.'+(n?' '+n:'')); }
     btn.disabled=true; status.textContent='Sending…';
     try{
       await fetch(ACTION,{method:'POST',mode:'no-cors',body});

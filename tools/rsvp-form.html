@@ -27,16 +27,26 @@
         <label class="f"><span class="f-l">Please share any dietary requirements</span><textarea name="entry.1041874441" rows="3"></textarea></label>
 
         <fieldset class="f">
-          <legend class="f-l">Airport shuttle <em>We'll run two shuttles a day to and from Wellington Airport. Choose one if you'd like to be included.</em></legend>
-          <div class="chips chips--days">
-            <label><input type="radio" name="entry.293473509" value="7:30am Mangaroa Farms to Wellington Airport"><span><b>7:30am</b>Mangaroa Farms to Wellington Airport</span></label>
-            <label><input type="radio" name="entry.293473509" value="8:30am Wellington to Mangaroa Farms"><span><b>8:30am</b>Wellington to Mangaroa Farms</span></label>
-            <label><input type="radio" name="entry.293473509" value="7:00pm Mangaroa Farms to Wellington Airport"><span><b>7:00pm</b>Mangaroa Farms to Wellington Airport</span></label>
-            <label><input type="radio" name="entry.293473509" value="8:00pm Wellington to Mangaroa Farms"><span><b>8:00pm</b>Wellington to Mangaroa Farms</span></label>
+          <legend class="f-l">Airport shuttle <em>We'll run two shuttles a day to and from Wellington Airport. Choose a date and shuttle for each trip you'd like.</em></legend>
+          <div class="sh-grid">
+            <div class="sh">
+              <p class="sh-h">Airport pick-up <em>Wellington Airport to Mangaroa Farms</em></p>
+              <fieldset class="sh-f"><legend class="sh-l">Pick-up date</legend><div class="chips chips--sm"><label><input type="radio" name="pu_date" value="Monday 22 February"><span>Mon 22 Feb</span></label><label><input type="radio" name="pu_date" value="Tuesday 23 February"><span>Tue 23 Feb</span></label><label><input type="radio" name="pu_date" value="Wednesday 24 February"><span>Wed 24 Feb</span></label><label><input type="radio" name="pu_date" value="Thursday 25 February"><span>Thu 25 Feb</span></label><label><input type="radio" name="pu_date" value="Friday 26 February"><span>Fri 26 Feb</span></label></div></fieldset>
+              <fieldset class="sh-f"><legend class="sh-l">Pick-up shuttle time</legend><div class="chips chips--days"><label><input type="radio" name="pu_time" value="8:30am Wellington to Mangaroa Farms"><span><b>8:30am</b>Morning shuttle</span></label><label><input type="radio" name="pu_time" value="8:00pm Wellington to Mangaroa Farms"><span><b>8:00pm</b>Evening shuttle</span></label></div></fieldset>
+            </div>
+            <div class="sh">
+              <p class="sh-h">Airport drop-off <em>Mangaroa Farms to Wellington Airport</em></p>
+              <fieldset class="sh-f"><legend class="sh-l">Drop-off date</legend><div class="chips chips--sm"><label><input type="radio" name="do_date" value="Monday 22 February"><span>Mon 22 Feb</span></label><label><input type="radio" name="do_date" value="Tuesday 23 February"><span>Tue 23 Feb</span></label><label><input type="radio" name="do_date" value="Wednesday 24 February"><span>Wed 24 Feb</span></label><label><input type="radio" name="do_date" value="Thursday 25 February"><span>Thu 25 Feb</span></label><label><input type="radio" name="do_date" value="Friday 26 February"><span>Fri 26 Feb</span></label></div></fieldset>
+              <fieldset class="sh-f"><legend class="sh-l">Drop-off shuttle time</legend><div class="chips chips--days"><label><input type="radio" name="do_time" value="7:30am Mangaroa Farms to Wellington Airport"><span><b>7:30am</b>Morning shuttle</span></label><label><input type="radio" name="do_time" value="7:00pm Mangaroa Farms to Wellington Airport"><span><b>7:00pm</b>Evening shuttle</span></label></div></fieldset>
+            </div>
           </div>
         </fieldset>
 
-        <label class="f"><span class="f-l">If you need the shuttle, which dates would you like to be picked up or dropped off?</span><textarea name="entry.688485071" rows="2"></textarea></label>
+        <fieldset class="f">
+          <legend class="f-l">Do you require another form of travel assistance?</legend>
+          <div class="chips"><label><input type="checkbox" name="travel_help" value="Yes"><span>Yes, I need travel assistance</span></label></div>
+          <p class="f-help">Email <a href="mailto:events@biometrust.earth?subject=Biome%20Hui%20travel%20reimbursement">events@biometrust.earth</a> for our reimbursement form, and with any questions.</p>
+        </fieldset>
 
         <label class="f"><span class="f-l">Emergency contact name and number</span><input type="text" name="entry.468311796"></label>
 
