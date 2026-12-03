@@ -64,7 +64,7 @@ button:hover{background:#EAF2EC}
 button:disabled{opacity:.7;cursor:default}
 .msg{min-height:1.5em;margin:16px 0 0;font-size:14.5px;color:#dfe7dd}
 .msg.err{color:#f3c9b8}
-.help{margin:28px 0 0;font-size:13.5px;color:rgba(255,255,255,.7)}
+.help{margin:28px 0 0;font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.7)}
 .help a{color:#fff}
 .shake{animation:shake .4s}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
@@ -85,7 +85,7 @@ button:disabled{opacity:.7;cursor:default}
       <button type="submit">Enter</button>
     </form>
     <p class="msg" id="msg" role="status" aria-live="polite"></p>
-    <p class="help">The password is in your invitation email. Need help? <a href="mailto:events@biometrust.earth">events@biometrust.earth</a></p>
+    <p class="help">The password is in your invitation email.<br>Need help? <a href="mailto:events@biometrust.earth">events@biometrust.earth</a></p>
   </div>
 </main>
 <script id="hui-lock-data" type="application/json">DATA</script>
