@@ -139,7 +139,9 @@ css = '''<style>
 .hui27 .daynav .wrap{display:flex;gap:8px;justify-content:center;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:none}
 .hui27 .daynav .wrap::-webkit-scrollbar{display:none}
 .hui27 .daynav a{flex:0 0 auto;padding:13px 22px;border:1px solid #cfd8d1;border-radius:999px;font:600 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#333;text-decoration:none!important;transition:background .15s,color .15s,border-color .15s}
-.hui27 .daynav a:hover,.hui27 .daynav a.on{background:var(--green);border-color:var(--green);color:#fff}
+.hui27 .daynav a.on{background:var(--green);border-color:var(--green);color:#fff}
+@media (hover:hover){.hui27 .daynav a:not(.on):hover{border-color:var(--green);color:var(--green)}}
+.hui27 .daynav a{-webkit-tap-highlight-color:transparent}
 .hui27 .day{padding:clamp(56px,9vh,104px) 0;scroll-margin-top:60px}
 .hui27 .day--alt{background:var(--card)}
 .hui27 .day-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(28px,6vw,88px);align-items:start}
@@ -167,6 +169,7 @@ css = '''<style>
 .hui27 .btn--ghost:hover{box-shadow:inset 0 0 0 1px #fff}
 @media (max-width:860px){.hui27 .day-grid{grid-template-columns:minmax(0,1fr)}.hui27 .day-head{position:static}.hui27 .daynav .wrap{justify-content:flex-start}}
 @media (max-width:640px){
+  .hui27 .day{scroll-margin-top:84px}
   .hui27 .daynav .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:10px 12px;overflow:visible}
   .hui27 .daynav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;padding:8px 2px;border-radius:14px;letter-spacing:.08em}
   .hui27 .daynav .dw{font-size:11px}
@@ -229,10 +232,21 @@ body = f'''<div class="hui27">
 '''
 
 js = '''<script>
-(()=>{const links=[...document.querySelectorAll('.hui27 .daynav a')];const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
-if(!('IntersectionObserver' in window))return;
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);links.forEach((l,k)=>l.classList.toggle('on',k===i));const a=links[i];a&&a.scrollIntoView({block:'nearest',inline:'center'})}})},{rootMargin:'-45% 0px -50% 0px'});
-secs.forEach(s=>s&&io.observe(s));})();
+(()=>{
+  const nav=document.querySelector('.hui27 .daynav .wrap'); if(!nav) return;
+  const links=[...nav.querySelectorAll('a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+  let lock=false, t=null, cur=-1;
+  const set=i=>{ if(i===cur) return; cur=i; links.forEach((l,k)=>l.classList.toggle('on',k===i));
+    if(i>=0 && nav.scrollWidth>nav.clientWidth+2){ const l=links[i]; nav.scrollTo({left:l.offsetLeft-(nav.clientWidth-l.offsetWidth)/2,behavior:'smooth'}); } };
+  const pick=()=>{ if(lock) return; const y=innerHeight*0.35; let i=-1;
+    secs.forEach((s,k)=>{ if(s && s.getBoundingClientRect().top<=y) i=k; }); set(i); };
+  links.forEach((a,k)=>a.addEventListener('click',()=>{ set(k); lock=true; clearTimeout(t);
+    const done=()=>{ lock=false; removeEventListener('scrollend',done); };
+    addEventListener('scrollend',done,{once:true}); t=setTimeout(done,1200); }));
+  let raf=0; addEventListener('scroll',()=>{ if(raf) return; raf=requestAnimationFrame(()=>{ raf=0; pick(); }); },{passive:true});
+  pick();
+})();
 </script>
 '''
 
