@@ -177,7 +177,7 @@ css = '''<style>
   .hui27 .daynav .dn{font:400 21px/1 var(--serif);letter-spacing:0;text-transform:none}
   .hui27 .daynav .dm{display:none}
 }
-@media (max-width:640px){.hui27 .cover--short{min-height:88svh}.hui27 .cover--short h1{font-size:12.2vw}.hui27 .intro .wrap{padding:0 24px}.hui27 .intro h2.kia{padding:0 16px}.hui27 .slot{grid-template-columns:70px minmax(0,1fr);gap:12px}.hui27 .day{padding:48px 0}}
+@media (max-width:640px){.hui27 .cover--short{min-height:100svh}.hui27 .cover--short h1{font-size:12.2vw}.hui27 .intro .wrap{padding:0 24px}.hui27 .intro h2.kia{padding:0 16px}.hui27 .slot{grid-template-columns:70px minmax(0,1fr);gap:12px}.hui27 .day{padding:48px 0}}
 </style>
 '''
 
@@ -198,7 +198,7 @@ body = f'''<div class="hui27">
 
   <section class="intro" id="intro">
     <div class="wrap">
-      <h2 class="kia reveal">Growing a Regenerative Future</h2>
+      <h2 class="kia reveal">Growing a <br class="m-br">Regenerative Future</h2>
       <div class="letter intro-cards reveal">
         <div class="intro-card">
           <p class="label">Core inquiry</p>
