@@ -117,7 +117,12 @@ nav = ''.join(f'<a href="#{d["id"]}">{E(d["label"])}</a>' for d in days)
 
 css = '''<style>
 /* programme page */
-.hui27 .cover--short{min-height:68svh}
+.hui27 .cover--short{min-height:86svh}
+.hui27 .cover--short .sub .d2{display:none}
+.hui27 .cover--short .sub .loc{display:block}
+.hui27 .cover--short .sub .d1{display:inline!important}
+.hui27 .cover--short .sub span{display:inline}
+.hui27 .cover--short .sub span.loc{display:block}
 .hui27 .back{position:absolute;top:22px;left:max(5vw,20px);z-index:3;color:#fff;font:500 13px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none!important;opacity:.85}
 .hui27 .back:hover{opacity:1}
 .hui27 .intro{padding:clamp(56px,9vh,110px) 0 clamp(40px,6vh,72px)}
@@ -157,7 +162,7 @@ css = '''<style>
 .hui27 .btn--ghost{background:transparent!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
 .hui27 .btn--ghost:hover{box-shadow:inset 0 0 0 1px #fff}
 @media (max-width:860px){.hui27 .day-grid{grid-template-columns:minmax(0,1fr)}.hui27 .day-head{position:static}.hui27 .daynav .wrap{justify-content:flex-start}}
-@media (max-width:640px){.hui27 .intro .wrap{padding:0 24px}.hui27 .intro h2.kia{padding:0 16px}.hui27 .slot{grid-template-columns:70px minmax(0,1fr);gap:12px}.hui27 .day{padding:48px 0}}
+@media (max-width:640px){.hui27 .cover--short{min-height:88svh}.hui27 .intro .wrap{padding:0 24px}.hui27 .intro h2.kia{padding:0 16px}.hui27 .slot{grid-template-columns:70px minmax(0,1fr);gap:12px}.hui27 .day{padding:48px 0}}
 </style>
 '''
 
@@ -168,7 +173,7 @@ body = f'''<div class="hui27">
     <div class="cover-inner">
       <img class="mark" src="{pre}img/biome-logo-white.png" alt="Biome Trust" width="555" height="196">
       <h1><em>The</em><br>Programme</h1>
-      <p class="sub"><span>Biome Hui</span><span class="dot" aria-hidden="true"> · </span><span>22–26 Feb 2027</span><span class="dot" aria-hidden="true"> · </span><span>Mangaroa Farms, NZ</span></p>
+      <p class="sub"><span>Biome Hui</span><span class="dot d1" aria-hidden="true"> · </span><span>22–26 Feb 2027</span><span class="dot d2" aria-hidden="true"> · </span><span class="loc">Mangaroa Farms, NZ</span></p>
     </div>
     <a class="scroll-cue" href="#intro" aria-label="Scroll to the programme">
       <span>Scroll</span>
