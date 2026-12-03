@@ -73,8 +73,6 @@ js = r'''<script>
   const form=document.getElementById('rsvp-form'),done=document.getElementById('rsvp-done');
   if(!form)return;
   const status=form.querySelector('.f-status'),btn=form.querySelector('button[type=submit]');
-  const tWrap=form.querySelector('.f-transport');
-  form.querySelectorAll('input[name="entry.293473509"]').forEach(r=>r.addEventListener('change',()=>{tWrap.hidden=!(r.checked&&r.value==='Yes')}));
   form.addEventListener('input',e=>e.target.classList.remove('is-bad'));
   form.addEventListener('submit',async e=>{
     e.preventDefault();
