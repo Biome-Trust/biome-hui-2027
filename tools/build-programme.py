@@ -122,7 +122,10 @@ css = '''<style>
 .hui27 .back:hover{opacity:1}
 .hui27 .intro{padding:clamp(56px,9vh,110px) 0 clamp(40px,6vh,72px)}
 .hui27 .intro .letter .lede{margin-bottom:0}
-.hui27 .intro .label{margin-bottom:10px}
+.hui27 .intro .label{margin-bottom:12px;color:var(--tan)}
+.hui27 .intro-cards{align-items:stretch}
+.hui27 .intro-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(22px,3vw,34px)}
+.hui27 .intro-card p.lede{font-size:clamp(16px,1.5vw,18px);line-height:1.6;max-width:none}
 .hui27 .daynav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .hui27 .daynav .wrap{display:flex;gap:8px;justify-content:center;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:none}
 .hui27 .daynav .wrap::-webkit-scrollbar{display:none}
@@ -154,7 +157,7 @@ css = '''<style>
 .hui27 .btn--ghost{background:transparent!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
 .hui27 .btn--ghost:hover{box-shadow:inset 0 0 0 1px #fff}
 @media (max-width:860px){.hui27 .day-grid{grid-template-columns:minmax(0,1fr)}.hui27 .day-head{position:static}.hui27 .daynav .wrap{justify-content:flex-start}}
-@media (max-width:640px){.hui27 .slot{grid-template-columns:70px minmax(0,1fr);gap:12px}.hui27 .day{padding:48px 0}}
+@media (max-width:640px){.hui27 .intro .wrap{padding:0 24px}.hui27 .intro h2.kia{padding:0 16px}.hui27 .slot{grid-template-columns:70px minmax(0,1fr);gap:12px}.hui27 .day{padding:48px 0}}
 </style>
 '''
 
@@ -176,12 +179,12 @@ body = f'''<div class="hui27">
   <section class="intro" id="intro">
     <div class="wrap">
       <h2 class="kia reveal">Growing a Regenerative Future</h2>
-      <div class="letter reveal">
-        <div>
+      <div class="letter intro-cards reveal">
+        <div class="intro-card">
           <p class="label">Core inquiry</p>
           <p class="lede">How might we strengthen the relationships, knowledge, and resources needed for life to thrive across generations?</p>
         </div>
-        <div>
+        <div class="intro-card">
           <p class="label">Our intention</p>
           <p class="lede">To deepen the weave among <a href="https://biometrust.earth" target="_blank" rel="noopener">Biome Trust</a> grantees and partners through shared learning, stronger relationships, and opportunities for reciprocal support and collaboration.</p>
         </div>
