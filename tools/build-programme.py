@@ -113,7 +113,10 @@ def day_html(d, i):
     </div>
   </section>'''
 
-nav = ''.join(f'<a href="#{d["id"]}">{E(d["label"])}</a>' for d in days)
+def pill(d):
+    w, n, m = d['label'].split(' ')
+    return f'<a href="#{d["id"]}"><span class="dw">{E(w)}</span> <span class="dn">{E(n)}</span><span class="dm"> {E(m)}</span></a>'
+nav = ''.join(pill(d) for d in days)
 
 css = '''<style>
 /* programme page */
@@ -128,13 +131,14 @@ css = '''<style>
 .hui27 .intro{padding:clamp(56px,9vh,110px) 0 clamp(40px,6vh,72px)}
 .hui27 .intro .letter .lede{margin-bottom:0}
 .hui27 .intro .label{margin-bottom:12px;color:var(--tan)}
+.hui27 .intro h2.kia{text-align:center}
 .hui27 .intro-cards{align-items:stretch}
 .hui27 .intro-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:clamp(22px,3vw,34px)}
 .hui27 .intro-card p.lede{font-size:clamp(16px,1.5vw,18px);line-height:1.6;max-width:none}
 .hui27 .daynav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .hui27 .daynav .wrap{display:flex;gap:8px;justify-content:center;overflow-x:auto;padding-top:12px;padding-bottom:12px;scrollbar-width:none}
 .hui27 .daynav .wrap::-webkit-scrollbar{display:none}
-.hui27 .daynav a{flex:0 0 auto;padding:9px 16px;border:1px solid #cfd8d1;border-radius:999px;font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#333;text-decoration:none!important;transition:background .15s,color .15s,border-color .15s}
+.hui27 .daynav a{flex:0 0 auto;padding:13px 22px;border:1px solid #cfd8d1;border-radius:999px;font:600 13px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#333;text-decoration:none!important;transition:background .15s,color .15s,border-color .15s}
 .hui27 .daynav a:hover,.hui27 .daynav a.on{background:var(--green);border-color:var(--green);color:#fff}
 .hui27 .day{padding:clamp(56px,9vh,104px) 0;scroll-margin-top:60px}
 .hui27 .day--alt{background:var(--card)}
@@ -162,6 +166,13 @@ css = '''<style>
 .hui27 .btn--ghost{background:transparent!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
 .hui27 .btn--ghost:hover{box-shadow:inset 0 0 0 1px #fff}
 @media (max-width:860px){.hui27 .day-grid{grid-template-columns:minmax(0,1fr)}.hui27 .day-head{position:static}.hui27 .daynav .wrap{justify-content:flex-start}}
+@media (max-width:640px){
+  .hui27 .daynav .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:10px 12px;overflow:visible}
+  .hui27 .daynav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:58px;padding:8px 2px;border-radius:14px;letter-spacing:.08em}
+  .hui27 .daynav .dw{font-size:11px}
+  .hui27 .daynav .dn{font:400 21px/1 var(--serif);letter-spacing:0;text-transform:none}
+  .hui27 .daynav .dm{display:none}
+}
 @media (max-width:640px){.hui27 .cover--short{min-height:88svh}.hui27 .intro .wrap{padding:0 24px}.hui27 .intro h2.kia{padding:0 16px}.hui27 .slot{grid-template-columns:70px minmax(0,1fr);gap:12px}.hui27 .day{padding:48px 0}}
 </style>
 '''
