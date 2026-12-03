@@ -62,7 +62,7 @@ css = '''
 .hui27 .rsvp-form :disabled{cursor:default}
 .hui27 .rsvp-form input:disabled+span{opacity:.75}
 @media (min-width:641px){.hui27 .valley{height:clamp(340px,52vh,560px)!important}}
-@media (max-width:640px){.hui27 .f-grid,.hui27 .f-grid--2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.hui27 .f-grid,.hui27 .f-grid--2{grid-template-columns:minmax(0,1fr)}.hui27 .f-foot{flex-direction:column;justify-content:center;text-align:center}.hui27 .rsvp-band .form-wrap{padding:0 20px}}
 '''
 i = s.rindex('</style>'); s = s[:i] + css + s[i:]
 

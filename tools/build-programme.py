@@ -148,7 +148,7 @@ css = '''<style>
 .hui27 .weave{background:var(--green);color:#fff;text-align:center;padding:clamp(64px,10vh,120px) 0}
 .hui27 .weave h2{font:400 clamp(32px,4.4vw,50px)/1.1 var(--serif);color:#fff;margin:0 0 16px}
 .hui27 .weave p{color:#dfe7dd;max-width:56ch;margin:0 auto}
-.hui27 .weave .quote{font:italic 400 clamp(20px,2.2vw,26px)/1.4 var(--serif);color:#fff;margin-top:30px}
+.hui27 .weave p.quote{font:italic 400 clamp(20px,2.2vw,26px)/1.4 var(--serif);color:#fff;margin:30px auto 0;max-width:30ch;text-wrap:balance}
 .hui27 .weave .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:34px}
 .hui27 .weave .btn{margin-top:0}
 .hui27 .btn--ghost{background:transparent!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}
