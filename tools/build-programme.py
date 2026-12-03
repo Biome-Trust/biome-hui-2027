@@ -121,6 +121,7 @@ nav = ''.join(pill(d) for d in days)
 css = '''<style>
 /* programme page */
 .hui27 .cover--short{min-height:86svh}
+.hui27 .cover--short h1{font-size:clamp(47px,9.3vw,112px)}
 .hui27 .cover--short .sub .d2{display:none}
 .hui27 .cover--short .sub .loc{display:block}
 .hui27 .cover--short .sub .d1{display:inline!important}
@@ -176,7 +177,7 @@ css = '''<style>
   .hui27 .daynav .dn{font:400 21px/1 var(--serif);letter-spacing:0;text-transform:none}
   .hui27 .daynav .dm{display:none}
 }
-@media (max-width:640px){.hui27 .cover--short{min-height:88svh}.hui27 .intro .wrap{padding:0 24px}.hui27 .intro h2.kia{padding:0 16px}.hui27 .slot{grid-template-columns:70px minmax(0,1fr);gap:12px}.hui27 .day{padding:48px 0}}
+@media (max-width:640px){.hui27 .cover--short{min-height:88svh}.hui27 .cover--short h1{font-size:12.2vw}.hui27 .intro .wrap{padding:0 24px}.hui27 .intro h2.kia{padding:0 16px}.hui27 .slot{grid-template-columns:70px minmax(0,1fr);gap:12px}.hui27 .day{padding:48px 0}}
 </style>
 '''
 
