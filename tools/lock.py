@@ -100,6 +100,7 @@ button:disabled{opacity:.7;cursor:default}
     const html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b(D.i)},k,b(D.c)));
     try{sessionStorage.setItem(KEY,pw)}catch(e){}
     document.open();document.write(html);document.close();
+    if(location.hash){const go=()=>{const el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el)el.scrollIntoView()};setTimeout(go,60);setTimeout(go,600)}
   }
   const f=document.getElementById('lock-form'),i=document.getElementById('pw'),m=document.getElementById('msg'),btn=f.querySelector('button');
   let saved=null;try{saved=sessionStorage.getItem(KEY)}catch(e){}

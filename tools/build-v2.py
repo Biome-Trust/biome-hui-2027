@@ -104,6 +104,7 @@ js = r'''<script>
 s = s.replace('</body>', js + '</body>')
 s = s.replace("(()=>{const r=document.querySelector('.hui27 .rsvp-band'),v=document.querySelector('.hui27 .valley');if(!r||!v)return;const f=()=>v.style.setProperty('--rsvp-h',r.offsetHeight+'px');f();addEventListener('resize',f);addEventListener('load',f);})();\n", '')
 if prefix:
+    s = s.replace('href="programme/"', 'href="'+prefix+'programme/"')
     s = re.sub(r'''(["'(])(img/|fonts/|favicon\.ico)''', lambda m: m.group(1)+prefix+m.group(2), s)
 open(out,'w').write(s)
 print('built', out)
