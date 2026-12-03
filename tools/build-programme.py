@@ -122,6 +122,7 @@ css = '''<style>
 /* programme page */
 .hui27 .cover--short{min-height:86svh}
 .hui27 .cover--short h1{font-size:clamp(47px,9.3vw,112px)}
+@media (min-width:641px){.hui27 .cover--short .mark{position:relative;top:-6vh}}
 .hui27 .cover--short .sub .d2{display:none}
 .hui27 .cover--short .sub .loc{display:block}
 .hui27 .cover--short .sub .d1{display:inline!important}
