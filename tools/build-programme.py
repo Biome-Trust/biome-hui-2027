@@ -222,8 +222,7 @@ body = f'''<div class="hui27">
       <h2>Throughout the hui</h2>
       <p>We will make space for deep listening, shared learning, informal conversations, and connections across the four themes.</p>
       <div class="btns">
-        <a class="btn" href="{pre}v2/#rsvp">RSVP for the hui <span aria-hidden="true">→</span></a>
-        <a class="btn btn--ghost" href="{pre}v2/">Back to the invitation</a>
+        <a class="btn" href="{pre}v2/">RSVP <span aria-hidden="true">→</span></a>
       </div>
       <p class="quote">Regeneration is not something any of us can accomplish alone. It is something we grow together.</p>
     </div>
