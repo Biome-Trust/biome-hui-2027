@@ -97,13 +97,7 @@ js = r'''<script>
     });
     if(bad){status.textContent='Please fill in your name, a valid email, your mobile number and an emergency contact.';status.classList.add('is-error');bad.focus();return}
     const body=new URLSearchParams();
-    const fd=new FormData(form),g=k=>(fd.get(k)||'').trim();
-    for(const [k,v] of fd){ if(k.startsWith('entry.')&&String(v).trim()!=='') body.append(k,String(v).trim()); }
-    // Shuttle: each trip has its own date and time on the page; times go to the shuttle checkboxes, dates to the dates question.
-    ['pu_time','do_time'].forEach(k=>{ if(g(k)) body.append('entry.293473509',g(k)); });
-    const dates=[g('pu_date')&&'Pick-up: '+g('pu_date'),g('do_date')&&'Drop-off: '+g('do_date')].filter(Boolean).join(' | ');
-    if(dates) body.append('entry.688485071',dates);
-    if(g('travel_help')){ const n=g('entry.1860695815'); body.set('entry.1860695815','Needs other travel assistance.'+(n?' '+n:'')); }
+    for(const [k,v] of new FormData(form)){ if(k.startsWith('entry.')&&String(v).trim()!=='') body.append(k,String(v).trim()); }
     btn.disabled=true; status.textContent='Sending…';
     try{
       await fetch(ACTION,{method:'POST',mode:'no-cors',body});
