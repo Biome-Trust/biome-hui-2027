@@ -95,7 +95,7 @@ js = r'''<script>
       const ok=el.type==='email'?/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value.trim()):el.value.trim()!=='';
       el.classList.toggle('is-bad',!ok); if(!ok&&!bad)bad=el;
     });
-    if(bad){status.textContent='Please fill in your name, a valid email and your mobile number.';status.classList.add('is-error');bad.focus();return}
+    if(bad){status.textContent='Please fill in your name, a valid email, your mobile number and an emergency contact.';status.classList.add('is-error');bad.focus();return}
     const body=new URLSearchParams();
     const fd=new FormData(form),g=k=>(fd.get(k)||'').trim();
     for(const [k,v] of fd){ if(k.startsWith('entry.')&&String(v).trim()!=='') body.append(k,String(v).trim()); }
