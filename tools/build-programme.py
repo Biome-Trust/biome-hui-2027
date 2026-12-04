@@ -1,3 +1,4 @@
+import re
 # Build the programme page from the plain invitation page (reuses its head, styles, footer and scripts).
 #   python3 tools/build-programme.py SRC_INDEX.html OUT.html PREFIX
 # PREFIX is '../' when the page lives at /programme/.
@@ -89,7 +90,7 @@ def link(t):
 def day_html(d, i):
     rows = []
     for t, title, desc in d['rows']:
-        light = title in MEAL
+        light = title in MEAL or bool(re.search(r'\b(breakfast|lunch|dinner|tea)\b', title, re.I))
         rows.append(f'''          <li class="slot{' slot--light' if light else ''}"><span class="t">{E(t)}</span><div><p class="st">{E(title)}</p>{f'<p class="sd">{link(desc)}</p>' if desc else ''}</div></li>''')
     meta = []
     if d.get('host'): meta.append(f'<p class="meta"><span class="label">Host</span>{E(d["host"])}</p>')
@@ -162,6 +163,7 @@ css = '''<style>
 .hui27 .slot .st{font:400 clamp(19px,1.8vw,22px)/1.3 var(--serif);color:#1a1a1a;margin:0}
 .hui27 .slot .sd{font-size:15.5px;line-height:1.55;color:#444;margin:4px 0 0;max-width:62ch}
 .hui27 .slot--light .st{font:500 15px/1.9 var(--sans);color:#777}
+.hui27 .slot--light .sd{font-size:14px;color:#8a8a8a;margin-top:0}
 .hui27 .day-note{margin:20px 0 0;font:italic 400 17px/1.5 var(--serif);color:#555;max-width:62ch}
 .hui27 .weave{background:var(--green);color:#fff;text-align:center;padding:clamp(64px,10vh,120px) 0}
 .hui27 .weave h2{font:400 clamp(32px,4.4vw,50px)/1.1 var(--serif);color:#fff;margin:0 0 16px}
