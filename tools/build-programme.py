@@ -65,7 +65,7 @@ days = [
              ('6:00pm','Shared Harvest Dinner','Welcoming participants from across the four thematic communities'),
              ('8:00pm','The Living Weave','Celebration through stories, music, waiata, creative expression, and connection')],
        note="The afternoon provides dedicated space for Ma Earth's campaign and the relationships that could help bring it to life."),
-  dict(id='fri', label='Fri 26 Feb', date='Friday 26 February', title='Regenerating Ourselves',
+  dict(id='fri', label='Fri 26 Feb', date='Friday 26 February', title='Regenerative Education & Beyond',
        sub='Becoming the Humans the Future Needs', host='Catlin',
        inquiry='How can we cultivate in ourselves and our youth the capacities, relationships, and ways of being needed for life to thrive across generations?',
        people='Educators, rangatahi, cultural practitioners, community leaders, human development practitioners, and interested partners.',
