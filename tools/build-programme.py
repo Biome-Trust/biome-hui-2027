@@ -152,7 +152,7 @@ css = '''<style>
 .hui27 .day-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(28px,6vw,88px);align-items:start}
 .hui27 .day-head{position:sticky;top:96px}
 .hui27 .day-head h2.kia{margin:6px 0 10px}
-.hui27 .day-head .aka{display:block;font-size:.5em;font-style:italic;color:#555;margin-top:6px}
+.hui27 .day-head .aka{display:block;font-size:.62em;font-style:italic;color:#555;margin-top:6px}
 .hui27 .day-sub{font:italic 400 clamp(19px,1.9vw,22px)/1.35 var(--serif);color:var(--green);margin:0 0 22px}
 .hui27 .meta{font-size:15.5px;line-height:1.55;color:#333;margin:0}
 .hui27 .meta+.meta{margin-top:14px}
